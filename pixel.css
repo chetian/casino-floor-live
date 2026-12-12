@@ -1,0 +1,419 @@
+/* Casino Floor Live! — the HYPER PIXEL site (2.0).
+
+   The app's pixel design system on the web: an indexed palette on a hard 4px
+   grid, corners that step, buttons that are slabs, no blur, no gradients.
+   The faces are the app's own (Jersey 10 for signs and money, Jersey 15 for
+   labels and buttons, Pixelify Sans for sentences; SIL OFL, licences in
+   fonts/). The home page stands on the film (film.js): the game's own engine,
+   filmed frame by frame and flown by the scroll. */
+
+@font-face { font-family: "Jersey 10"; src: url("fonts/Jersey10-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 15"; src: url("fonts/Jersey15-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("fonts/PixelifySans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --px-void: #0a0612;
+  --px-ink: #150f24;
+  --px-night: #231a3a;
+  --px-dusk: #35285a;
+  --px-plum: #4b2a5e;
+  --px-haze: #b9a8d9;
+  --px-gold-7: #7a4a12;
+  --px-gold-5: #c7861b;
+  --px-gold-4: #f7c948;
+  --px-gold-2: #fff1a8;
+  --px-cream: #fff7e4;
+  --px-pink: #ff4fa3;
+  --px-teal: #2bd9c7;
+  --px-violet: #8a4dff;
+  --px-violet-2: #d9c6ff;
+  --px-cash: #4ade80;
+  --px-red-4: #f0453f;
+
+  --px-display: "Jersey 10", "Impact", sans-serif;
+  --px-label: "Jersey 15", "Jersey 10", "Impact", sans-serif;
+  --px-body: "Pixelify Sans", "Trebuchet MS", sans-serif;
+
+  --px-notch: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  /* A hard outline for type that stands on the picture. */
+  --px-ink-edge: 4px 0 0 var(--px-void), -4px 0 0 var(--px-void), 0 4px 0 var(--px-void), 0 -4px 0 var(--px-void), 4px 4px 0 var(--px-void), -4px 4px 0 var(--px-void), 4px -4px 0 var(--px-void), -4px -4px 0 var(--px-void);
+  --stage: 100vh;
+}
+@supports (height: 100lvh) { :root { --stage: 100lvh; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--px-void); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  color: var(--px-cream);
+  font: 400 18px/1.4 var(--px-body);
+  -webkit-font-smoothing: none;
+  overflow-x: hidden;
+}
+a { color: var(--px-gold-4); }
+img { max-width: 100%; }
+/* Apple's product names keep their own case, wherever they stand. */
+.as-is, .top-links a.as-is { text-transform: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- The film: one picture behind the whole page ---------- */
+.film {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%;
+  height: var(--stage);
+  overflow: hidden;
+  background: var(--px-void);
+  z-index: 0;
+}
+.film canvas { position: absolute; display: block; }
+.film noscript img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+/* Videos the film draws from: decoding, never seen. */
+.film-reels { position: absolute; width: 2px; height: 2px; overflow: hidden; opacity: 0; pointer-events: none; }
+.film-reels video { width: 2px; height: 2px; }
+
+main, .site-footer { position: relative; z-index: 1; }
+
+/* ---------- The top row ---------- */
+.top {
+  position: fixed;
+  z-index: 5;
+  left: 0; right: 0; top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 0;
+  pointer-events: none;
+}
+.top > * { pointer-events: auto; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px 0 8px;
+  color: var(--px-gold-4);
+  font: 400 27px/1 var(--px-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--px-ink);
+  border: 4px solid var(--px-void);
+  box-shadow: inset 0 0 0 4px var(--px-dusk);
+  clip-path: var(--px-notch);
+}
+.crown {
+  width: 32px; height: 32px; flex: none;
+  background: url("sprites/emblem-crown.png") 0 0 / 1000% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: crown-twinkle 1.4s steps(1) infinite;
+}
+@keyframes crown-twinkle {
+  0% { background-position: 0% 0; } 10% { background-position: 11.111% 0; } 20% { background-position: 22.222% 0; }
+  30% { background-position: 33.333% 0; } 40% { background-position: 44.444% 0; } 50% { background-position: 55.556% 0; }
+  60% { background-position: 66.667% 0; } 70% { background-position: 77.778% 0; } 80% { background-position: 88.889% 0; }
+  90% { background-position: 100% 0; } 100% { background-position: 0% 0; }
+}
+.top-links { display: flex; align-items: center; gap: 8px; }
+.top-links a:not(.btn) {
+  display: none;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--px-cream);
+  font: 400 27px/1 var(--px-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: var(--px-ink-edge);
+}
+.top-links a:not(.btn):hover { color: var(--px-gold-4); }
+@media (min-width: 900px) { .top-links a:not(.btn) { display: inline-flex; } .top { padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 419px) { .brand-text { display: none; } .brand { padding-right: 8px; } }
+
+/* ---------- Buttons: a slab you push down one pixel row ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px 8px;
+  color: var(--px-ink);
+  font: 400 27px/1 var(--px-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--px-gold-4);
+  border: 4px solid var(--px-void);
+  box-shadow: inset 0 -8px 0 var(--px-gold-5), inset 0 4px 0 var(--px-gold-2);
+  clip-path: var(--px-notch);
+  cursor: pointer;
+}
+.btn:hover { background: var(--px-gold-2); }
+.btn:active { transform: translateY(4px); padding-bottom: 4px; box-shadow: inset 0 -4px 0 var(--px-gold-5), inset 0 4px 0 var(--px-gold-2); }
+.btn:focus-visible { outline: 4px solid var(--px-teal); outline-offset: 0; }
+.btn-quiet { color: var(--px-cream); background: var(--px-dusk); box-shadow: inset 0 -8px 0 var(--px-night), inset 0 4px 0 var(--px-plum); }
+.btn-quiet:hover { background: var(--px-plum); }
+.btn-quiet:active { box-shadow: inset 0 -4px 0 var(--px-night), inset 0 4px 0 var(--px-plum); }
+
+/* ---------- Type ---------- */
+.kicker {
+  margin: 0 0 8px;
+  color: var(--tone, var(--px-gold-4));
+  font: 400 27px/1 var(--px-label);
+  text-transform: uppercase;
+}
+h2 {
+  margin: 0 0 12px;
+  color: var(--px-cream);
+  font: 400 40px/0.9 var(--px-display);
+  text-transform: uppercase;
+}
+p { margin: 0 0 12px; }
+.chip {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 6px 10px 8px;
+  color: var(--tone, var(--px-gold-4));
+  font: 400 27px/1 var(--px-label);
+  text-transform: uppercase;
+  background: var(--px-void);
+  box-shadow: inset 0 0 0 4px var(--px-dusk);
+  clip-path: var(--px-notch);
+}
+
+/* ---------- The landing: the title over the turning tower ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--stage);
+  padding: calc(84px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+@supports (height: 100svh) { .hero { min-height: 100svh; } }
+.title {
+  margin: 0;
+  font: 400 70px/0.8 var(--px-display);
+  text-transform: uppercase;
+}
+.title span { display: block; }
+.title .t1 { color: var(--px-gold-2); text-shadow: 0 4px 0 var(--px-gold-4), 0 8px 0 var(--px-gold-5), 0 12px 0 var(--px-gold-7), 0 16px 0 var(--px-void), 4px 12px 0 var(--px-void), -4px 12px 0 var(--px-void), 4px 0 0 var(--px-void), -4px 0 0 var(--px-void), 0 -4px 0 var(--px-void); }
+.title .t2 { margin-top: 12px; font-size: 1.3em; color: var(--px-violet-2); text-shadow: 0 4px 0 var(--px-violet), 0 8px 0 var(--px-plum), 0 12px 0 var(--px-void), 4px 8px 0 var(--px-void), -4px 8px 0 var(--px-void), 4px 0 0 var(--px-void), -4px 0 0 var(--px-void), 0 -4px 0 var(--px-void); }
+.hero-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.hero-line {
+  max-width: 21em;
+  margin: 0;
+  font: 700 20px/1.25 var(--px-body);
+  text-shadow: var(--px-ink-edge);
+}
+.hero-fine { margin: 0; color: var(--px-haze); font: 400 16px/1.2 var(--px-body); text-shadow: var(--px-ink-edge); }
+.stores { --badge: 52px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; }
+.store { display: block; flex: none; line-height: 0; }
+.store img { display: block; width: auto; height: var(--badge); }
+.store:hover { transform: translateY(-4px); }
+.store:focus-visible { outline: 4px solid var(--px-teal); outline-offset: 4px; }
+.os-android .store-play { order: -1; }
+.cue {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--px-gold-4);
+  font: 400 27px/1 var(--px-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: var(--px-ink-edge);
+}
+.cue i {
+  display: block; width: 28px; height: 16px;
+  /* A stepped arrow, three rows. */
+  background:
+    linear-gradient(var(--px-gold-4), var(--px-gold-4)) 0 0 / 28px 4px no-repeat,
+    linear-gradient(var(--px-gold-4), var(--px-gold-4)) 4px 4px / 20px 4px no-repeat,
+    linear-gradient(var(--px-gold-4), var(--px-gold-4)) 8px 8px / 12px 4px no-repeat,
+    linear-gradient(var(--px-gold-4), var(--px-gold-4)) 12px 12px / 4px 4px no-repeat;
+  animation: cue-bob 0.9s steps(1) infinite;
+}
+@keyframes cue-bob { 0% { transform: none; } 50% { transform: translateY(4px); } }
+@media (min-width: 900px) {
+  .hero { align-items: flex-start; justify-content: flex-end; gap: 28px; padding: 96px 6vw 48px; text-align: left; }
+  .hero-foot { align-items: flex-start; }
+  .title { font-size: 120px; }
+  .hero-line { font-size: 24px; }
+  .stores { justify-content: flex-start; }
+}
+@media (min-width: 900px) and (max-height: 700px) { .title { font-size: 90px; } }
+@media (max-width: 359px) { .title { font-size: 60px; } }
+
+/* ---------- The flights: open scroll, the picture moves ---------- */
+.fly { height: calc(var(--fly, 120) * var(--stage) / 100); pointer-events: none; }
+
+/* ---------- A stop: the picture rests, alive, and a card says where you are ---------- */
+.stop { position: relative; min-height: calc(var(--stage) * 1.75); }
+.stop-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--stage);
+  padding: 76px 12px calc(20px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+@supports (height: 100svh) { .stop-pin { height: 100svh; } }
+.card {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  padding: 16px;
+  background: var(--px-ink);
+  border: 4px solid var(--px-void);
+  box-shadow: inset 0 0 0 4px var(--tone, var(--px-gold-5)), 8px 8px 0 rgba(10, 6, 18, 0.55);
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 12px) 0, calc(100% - 12px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 8px, 100% 8px, 100% 100%, 12px 100%, 12px calc(100% - 4px), 8px calc(100% - 4px), 8px calc(100% - 8px), 4px calc(100% - 8px), 4px calc(100% - 12px), 0 calc(100% - 12px));
+  pointer-events: auto;
+}
+.card-text { flex: 1 1 auto; min-width: 0; padding: 4px 4px 4px 4px; }
+.card p:not(.kicker):not(.chip) { color: var(--px-cream); }
+.card .more { color: var(--px-haze); font-size: 16px; }
+.shot {
+  flex: none;
+  align-self: center;
+  width: 104px;
+  margin: 0;
+  line-height: 0;
+  border: 4px solid var(--px-void);
+  box-shadow: 0 0 0 4px var(--px-dusk);
+  background: var(--px-void);
+}
+.shot img { display: block; width: 100%; height: auto; }
+/* On a phone the card is the foot of the screen and the picture is everything above it. */
+@media (max-width: 899px) {
+  .card { padding: 12px 12px 14px; }
+  .card h2 { margin-bottom: 8px; font-size: 30px; }
+  .card p:not(.kicker):not(.chip) { margin-bottom: 8px; font-size: 16px; line-height: 1.3; }
+  .card .kicker { margin-bottom: 6px; }
+  .shot { display: none; }
+}
+/* A phone on its side: the card to the side the shot leaves clear, as on a desktop. */
+@media (max-width: 899px) and (orientation: landscape) {
+  .stop-pin { justify-content: flex-start; padding: 64px 12px 12px; }
+  .stop[data-side="right"] .stop-pin { justify-content: flex-end; }
+  .card { max-width: 44vw; }
+}
+@media (min-width: 900px) {
+  .stop-pin { align-items: center; justify-content: flex-start; padding: 96px 5vw 48px; }
+  .stop[data-side="right"] .stop-pin { justify-content: flex-end; }
+  .card { gap: 20px; max-width: 580px; padding: 24px; }
+  .shot { width: 152px; }
+  .card h2 { font-size: 50px; }
+  body { font-size: 20px; }
+}
+.t-gold { --tone: var(--px-gold-4); }
+.t-teal { --tone: var(--px-teal); }
+.t-pink { --tone: var(--px-pink); }
+.t-green { --tone: var(--px-cash); }
+.t-violet { --tone: #b48cff; }
+
+/* ---------- Where you are on the way down ---------- */
+.pips { display: none; }
+@media (min-width: 900px) {
+  .pips {
+    position: fixed; z-index: 4; right: 20px; top: 50%;
+    display: flex; flex-direction: column; gap: 12px;
+    margin: 0; padding: 0; list-style: none;
+    transform: translateY(-50%);
+  }
+  .pips a { display: block; width: 16px; height: 16px; background: var(--px-dusk); border: 4px solid var(--px-void); }
+  .pips a:hover { background: var(--px-haze); }
+  .pips .is-here a { background: var(--px-gold-4); }
+}
+
+/* ---------- The last stop: the tower again, dimmed through a dither ---------- */
+.outro {
+  /* Three pixels in four are night: the tower is a glow behind the words. */
+  background: conic-gradient(from 90deg, transparent 0 25%, var(--px-void) 0) 0 0 / 8px 8px;
+  min-height: var(--stage);
+  display: flow-root;   /* the note's foot margin stays under the dither, down to the footer */
+}
+.wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+.band { padding: 96px 0 72px; text-align: center; }
+.band h2 { font-size: 60px; text-shadow: var(--px-ink-edge); }
+.band .kicker, .band p { text-shadow: var(--px-ink-edge); }
+/* A sentence over the lit tower stands on a plate of night: the dither alone lets
+   the crown's gold through between the letters. */
+.band p.lede { display: table; max-width: 30em; margin: 0 auto 24px; padding: 8px 12px; font-weight: 700; background: var(--px-void); text-shadow: none; }
+.vshots { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 24px; }
+@media (min-width: 760px) { .band h2 { font-size: 80px; } }
+@media (min-width: 900px) { .vshots { grid-template-columns: repeat(3, 1fr); } }
+.vshot {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--px-ink);
+  border: 4px solid var(--px-void);
+  box-shadow: inset 0 0 0 4px var(--px-dusk);
+  clip-path: var(--px-notch);
+  overflow: hidden;
+}
+.vshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* With its picture in: the picture whole, its name on a plate under it, and on a
+   wide screen the row breaks out of the column so each one is big enough to read. */
+.vshot.has-shot { aspect-ratio: auto; background: var(--px-void); }
+.vshot.has-shot a { display: block; }
+.vshot.has-shot img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; image-rendering: auto; }
+.vshot.has-shot figcaption { position: static; }
+@media (max-width: 899px) { .vshots { max-width: 640px; margin-left: auto; margin-right: auto; } }
+@media (min-width: 900px) {
+  .vshots {
+    position: relative; left: 50%;
+    width: min(1560px, calc(100vw - 128px));
+    transform: translateX(-50%);
+  }
+}
+.vshot figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 10px 12px 12px;
+  text-align: left;
+  background: var(--px-void);
+}
+.vshot b { display: block; color: var(--px-gold-4); font: 400 27px/1 var(--px-label); text-transform: uppercase; }
+.vshot span { display: block; color: var(--px-haze); font-size: 16px; line-height: 1.2; }
+/* No picture yet: the mode's name on a dithered plate. */
+.vshot:not(.has-shot)::before {
+  content: "";
+  position: absolute; inset: 4px;
+  background: repeating-conic-gradient(var(--px-night) 0 25%, var(--px-ink) 0 50%) 0 0 / 8px 8px;
+}
+.get h2 { font-size: 60px; }
+@media (min-width: 760px) { .get h2 { font-size: 100px; } }
+.get-icon { width: 96px; height: 96px; image-rendering: auto; border: 4px solid var(--px-void); margin-bottom: 12px; }
+.note {
+  display: flex; gap: 16px; align-items: flex-start;
+  max-width: 760px; margin: 0 auto 72px; padding: 16px;
+  text-align: left;
+  background: var(--px-ink);
+  border: 4px solid var(--px-void);
+  box-shadow: inset 0 0 0 4px var(--px-dusk);
+  clip-path: var(--px-notch);
+}
+.note-mark { flex: none; padding: 4px 8px 8px; color: var(--px-ink); font: 400 40px/1 var(--px-display); background: var(--px-red-4); border: 4px solid var(--px-void); }
+.note h3 { margin: 0 0 4px; font: 400 30px/1 var(--px-display); text-transform: uppercase; }
+.note p { margin: 0 0 8px; font-size: 16px; color: var(--px-haze); }
+.note a { font: 400 27px/1 var(--px-label); text-transform: uppercase; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); background: var(--px-void); border-top: 4px solid var(--px-dusk); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer-links a { color: var(--px-cream); font: 400 27px/1.2 var(--px-label); text-decoration: none; }
+.footer-links a:hover { color: var(--px-gold-4); }
+.footer-note { margin: 0 0 10px; color: var(--px-haze); font-size: 14px; line-height: 1.45; }
+.footer-note a { color: var(--px-haze); }
+
+@media (prefers-reduced-motion: reduce) {
+  .crown, .cue i { animation: none; }
+  .store:hover { transform: none; }
+}

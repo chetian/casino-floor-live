@@ -1,0 +1,19 @@
+{
+  "sizes": {"wide": [640, 360], "tall": [360, 640]},
+  "scenes": [
+    {"name": "vip-stills", "storey": "vip", "hour": 18.4, "weather": "clear", "mood": "night", "ops": [
+      {"op": "warm", "seconds": 4},
+      {"op": "still", "name": "v-all", "shot": {"look": [0, 2, 5], "az": 40, "pitch": 38, "width": {"wide": 150, "tall": 120}, "fov": 22}},
+      {"op": "still", "name": "v-ship", "shot": {"look": [27, 2, 15], "az": 35, "pitch": 30, "width": {"wide": 44, "tall": 24}, "fov": 22}},
+      {"op": "still", "name": "v-jade", "shot": {"look": [-30, 3, 20], "az": 40, "pitch": 30, "width": {"wide": 36, "tall": 22}, "fov": 22}},
+      {"op": "still", "name": "v-neptune", "shot": {"look": [-1, 3, -22], "az": 40, "pitch": 30, "width": {"wide": 36, "tall": 22}, "fov": 22}},
+      {"op": "still", "name": "v-carousel", "shot": {"look": [50, 3, 43], "az": 50, "pitch": 24, "width": {"wide": 34, "tall": 20}, "fov": 22}},
+      {"op": "still", "name": "v-mill", "shot": {"look": [-50, 6, -18], "az": 30, "pitch": 22, "width": {"wide": 44, "tall": 26}, "fov": 22}}
+    ]},
+    {"name": "vip-night", "storey": "vip", "hour": 21.5, "weather": "clear", "mood": "night", "ops": [
+      {"op": "warm", "seconds": 4},
+      {"op": "still", "name": "n-all", "shot": {"look": [0, 2, 5], "az": 40, "pitch": 38, "width": {"wide": 150, "tall": 120}, "fov": 22}},
+      {"op": "still", "name": "n-ship", "shot": {"look": [27, 2, 15], "az": 35, "pitch": 30, "width": {"wide": 44, "tall": 24}, "fov": 22}}
+    ]}
+  ]
+}

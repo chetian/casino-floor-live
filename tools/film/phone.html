@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<meta charset="UTF-8" />
+<title>The home page in a phone's shape</title>
+<!-- A dev helper: serve the site root (python3 -m http.server) and open
+     /tools/film/phone.html?w=393&h=852. The page inside believes it is a
+     phone that size, so film.js picks the tall film. -->
+<style>body { margin: 0; background: #222; display: flex; gap: 16px; padding: 16px; } iframe { border: 0; background: #000; flex: none; }</style>
+<script>
+  var p = new URLSearchParams(location.search), w = +p.get('w') || 393, h = +p.get('h') || 852;
+  document.write('<iframe id="a" width="' + w + '" height="' + h + '" src="/index.html"></iframe>');
+</script>

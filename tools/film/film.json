@@ -1,0 +1,453 @@
+{
+ "sizes": {
+  "wide": [
+   640,
+   360
+  ],
+  "tall": [
+   360,
+   640
+  ]
+ },
+ "scenes": [
+  {
+   "name": "main",
+   "storey": "grand",
+   "hour": 21.5,
+   "weather": "clear",
+   "mood": "night",
+   "ops": [
+    {
+     "op": "guests",
+     "list": [
+      {
+       "id": "MAYA",
+       "look": "ballet-mira",
+       "dx": 1.3,
+       "dz": 0.2,
+       "heading": 180
+      },
+      {
+       "id": "JULES",
+       "look": "skater-jinx",
+       "dx": -1.3,
+       "dz": 0.3,
+       "heading": 180
+      },
+      {
+       "id": "THEO",
+       "look": "rock-axel",
+       "dx": 0.2,
+       "dz": -1.4,
+       "heading": 180
+      }
+     ]
+    },
+    {
+     "op": "warm",
+     "seconds": 4
+    },
+    {
+     "op": "title",
+     "az": 72
+    },
+    {
+     "op": "orbit",
+     "name": "hero",
+     "seconds": 48,
+     "fps": 24
+    },
+    {
+     "op": "guests",
+     "list": [
+      {
+       "id": "MAYA",
+       "look": "ballet-mira",
+       "dx": 2.6,
+       "dz": -3.2,
+       "heading": 200
+      },
+      {
+       "id": "JULES",
+       "look": "skater-jinx",
+       "dx": -2.6,
+       "dz": -2.2,
+       "heading": 160
+      },
+      {
+       "id": "THEO",
+       "look": "rock-axel",
+       "dx": 0.6,
+       "dz": -5.6,
+       "heading": 180
+      }
+     ]
+    },
+    {
+     "op": "dive",
+     "name": "dive",
+     "fps": 30,
+     "after": 1.4
+    },
+    {
+     "op": "fly",
+     "name": "meet",
+     "frames": 30,
+     "seconds": 1.5,
+     "to": {
+      "look": [
+       -6.0,
+       1.3,
+       20.4
+      ],
+      "az": 28,
+      "pitch": 25,
+      "width": {
+       "wide": 15,
+       "tall": 10
+      },
+      "fov": 26,
+      "shift": {
+       "wide": [
+        0.22,
+        0.02
+       ],
+       "tall": [
+        0.09,
+        0.07
+       ]
+      }
+     }
+    },
+    {
+     "op": "loop",
+     "name": "friends",
+     "seconds": 8,
+     "fps": 10
+    },
+    {
+     "op": "walk",
+     "station": "club21-2"
+    },
+    {
+     "op": "guests",
+     "list": [
+      {
+       "id": "MAYA",
+       "look": "ballet-mira",
+       "x": 2.6,
+       "z": 22.5,
+       "heading": 180
+      },
+      {
+       "id": "JULES",
+       "look": "skater-jinx",
+       "x": 8.2,
+       "z": 22.9,
+       "heading": 180
+      },
+      {
+       "id": "THEO",
+       "look": "rock-axel",
+       "x": 11.9,
+       "z": 22.5,
+       "heading": 180
+      }
+     ]
+    },
+    {
+     "op": "fly",
+     "name": "f1",
+     "frames": 70,
+     "seconds": 5,
+     "arc": 0.12,
+     "to": {
+      "look": [
+       6.6,
+       1.0,
+       20.6
+      ],
+      "az": 22,
+      "pitch": 30,
+      "width": {
+       "wide": 17,
+       "tall": 9.5
+      },
+      "fov": 22,
+      "shift": {
+       "wide": [
+        0.22,
+        0
+       ],
+       "tall": [
+        0,
+        0.15
+       ]
+      }
+     }
+    },
+    {
+     "op": "loop",
+     "name": "tables",
+     "seconds": 8,
+     "fps": 10
+    },
+    {
+     "op": "fly",
+     "name": "f2",
+     "frames": 96,
+     "seconds": 4,
+     "arc": 0.35,
+     "rise": 6,
+     "to": {
+      "look": [
+       -18,
+       2.0,
+       -11.5
+      ],
+      "az": 38,
+      "pitch": 30,
+      "width": {
+       "wide": 18,
+       "tall": 10.5
+      },
+      "fov": 22,
+      "shift": {
+       "wide": [
+        -0.24,
+        0
+       ],
+       "tall": [
+        0,
+        0.15
+       ]
+      }
+     }
+    },
+    {
+     "op": "loop",
+     "name": "slots",
+     "seconds": 8,
+     "fps": 10
+    },
+    {
+     "op": "fly",
+     "name": "f3",
+     "frames": 110,
+     "seconds": 4.5,
+     "arc": 0.25,
+     "rise": 8,
+     "to": {
+      "look": [
+       32,
+       5,
+       7
+      ],
+      "az": 60,
+      "pitch": 14,
+      "width": {
+       "wide": 30,
+       "tall": 15
+      },
+      "fov": 26,
+      "shift": {
+       "wide": [
+        0.2,
+        0
+       ],
+       "tall": [
+        0,
+        0.12
+       ]
+      }
+     }
+    },
+    {
+     "op": "loop",
+     "name": "world",
+     "seconds": 8,
+     "fps": 10
+    },
+    {
+     "op": "fly",
+     "name": "f4",
+     "frames": 48,
+     "seconds": 2,
+     "ease": "in",
+     "to": {
+      "look": [
+       10,
+       6,
+       0
+      ],
+      "az": 78,
+      "pitch": 52,
+      "width": {
+       "wide": 210,
+       "tall": 150
+      },
+      "fov": 22
+     }
+    }
+   ]
+  },
+  {
+   "name": "vip",
+   "storey": "vip",
+   "hour": 18.4,
+   "weather": "clear",
+   "mood": "night",
+   "ops": [
+    {
+     "op": "still",
+     "name": "vip-start",
+     "seconds": 4,
+     "shot": {
+      "look": [
+       0,
+       6,
+       0
+      ],
+      "az": 78,
+      "pitch": 52,
+      "width": {
+       "wide": 260,
+       "tall": 190
+      },
+      "fov": 22
+     }
+    },
+    {
+     "op": "fly",
+     "name": "v0",
+     "frames": 1,
+     "seconds": 4,
+     "to": {
+      "look": [
+       0,
+       6,
+       0
+      ],
+      "az": 78,
+      "pitch": 52,
+      "width": {
+       "wide": 260,
+       "tall": 190
+      },
+      "fov": 22
+     }
+    },
+    {
+     "op": "fly",
+     "name": "v1",
+     "frames": 84,
+     "seconds": 3.5,
+     "ease": "out",
+     "to": {
+      "look": [
+       -1,
+       3,
+       -22
+      ],
+      "az": 40,
+      "pitch": 30,
+      "width": {
+       "wide": 36,
+       "tall": 22
+      },
+      "fov": 22,
+      "shift": {
+       "wide": [
+        -0.26,
+        0
+       ],
+       "tall": [
+        0,
+        0.15
+       ]
+      }
+     }
+    },
+    {
+     "op": "loop",
+     "name": "vip",
+     "seconds": 8,
+     "fps": 10
+    },
+    {
+     "op": "fly",
+     "name": "v2",
+     "frames": 48,
+     "seconds": 2,
+     "ease": "in",
+     "to": {
+      "look": [
+       0,
+       6,
+       0
+      ],
+      "az": 10,
+      "pitch": 52,
+      "width": {
+       "wide": 260,
+       "tall": 190
+      },
+      "fov": 22
+     }
+    }
+   ]
+  },
+  {
+   "name": "outro",
+   "storey": "grand",
+   "hour": 21.5,
+   "weather": "clear",
+   "mood": "night",
+   "ops": [
+    {
+     "op": "warm",
+     "seconds": 3
+    },
+    {
+     "op": "title",
+     "az": 72
+    },
+    {
+     "op": "fly",
+     "name": "o0",
+     "frames": 1,
+     "seconds": 0.5,
+     "to": {
+      "look": [
+       0,
+       10,
+       0
+      ],
+      "az": 50,
+      "pitch": 52,
+      "width": {
+       "wide": 230,
+       "tall": 170
+      },
+      "fov": 21,
+      "near": 60
+     }
+    },
+    {
+     "op": "fly",
+     "name": "o1",
+     "frames": 60,
+     "seconds": 2.5,
+     "ease": "out",
+     "orbit": 72
+    },
+    {
+     "op": "loop",
+     "name": "outro",
+     "seconds": 24,
+     "fps": 10
+    }
+   ]
+  }
+ ]
+}

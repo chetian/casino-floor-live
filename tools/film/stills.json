@@ -1,0 +1,25 @@
+{
+  "sizes": {"wide": [640, 360], "tall": [360, 640]},
+  "scenes": [
+    {"name": "grand-stills", "storey": "grand", "hour": 21.5, "weather": "clear", "mood": "night", "ops": [
+      {"op": "guests", "list": [
+        {"id": "MAYA", "look": "ballet-mira", "dx": 1.6, "dz": -1.2, "heading": 200},
+        {"id": "JULES", "look": "skater-jinx", "dx": -1.7, "dz": -0.6, "heading": 150},
+        {"id": "THEO", "look": "rock-axel", "dx": 0.4, "dz": -2.6, "heading": 180}]},
+      {"op": "warm", "seconds": 4},
+      {"op": "still", "name": "s-door", "shot": {"look": [-6.3, 1.2, 23], "az": 40, "pitch": 28, "width": {"wide": 13, "tall": 7}, "fov": 22}},
+      {"op": "still", "name": "s-club21", "shot": {"look": [6.6, 1.0, 20.5], "az": 25, "pitch": 30, "width": {"wide": 17, "tall": 9}, "fov": 22}},
+      {"op": "still", "name": "s-sevens", "shot": {"look": [-8, 1.5, 13], "az": 55, "pitch": 30, "width": {"wide": 18, "tall": 9}, "fov": 22}},
+      {"op": "still", "name": "s-pit", "shot": {"look": [-8.4, 1.0, -10], "az": 40, "pitch": 32, "width": {"wide": 18, "tall": 9}, "fov": 22}},
+      {"op": "still", "name": "s-orrery", "shot": {"look": [-18, 2.0, -11.5], "az": 35, "pitch": 30, "width": {"wide": 18, "tall": 10}, "fov": 22}},
+      {"op": "still", "name": "s-roulette", "shot": {"look": [-27, 1.0, -8], "az": 45, "pitch": 32, "width": {"wide": 14, "tall": 8}, "fov": 22}},
+      {"op": "still", "name": "s-gizmo", "shot": {"look": [8.3, 1.5, -3.5], "az": 30, "pitch": 28, "width": {"wide": 14, "tall": 8}, "fov": 22}},
+      {"op": "still", "name": "s-ferris", "shot": {"look": [32, 5, 7], "az": 60, "pitch": 14, "width": {"wide": 30, "tall": 15}, "fov": 26}},
+      {"op": "still", "name": "s-lava", "shot": {"look": [33, 1.5, -6], "az": 50, "pitch": 28, "width": {"wide": 18, "tall": 10}, "fov": 22}},
+      {"op": "mood", "mood": "party"},
+      {"op": "warm", "seconds": 3},
+      {"op": "still", "name": "p-sevens", "shot": {"look": [-8, 1.5, 13], "az": 55, "pitch": 30, "width": {"wide": 18, "tall": 9}, "fov": 22}},
+      {"op": "still", "name": "p-pit", "shot": {"look": [-8.4, 1.0, -10], "az": 40, "pitch": 32, "width": {"wide": 18, "tall": 9}, "fov": 22}}
+    ]}
+  ]
+}

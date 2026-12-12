@@ -1,0 +1,117 @@
+{
+ "shapes": {
+  "tall": {
+   "w": 360,
+   "h": 640,
+   "ring": 96,
+   "hero": 48.0,
+   "seqs": {
+    "dive": 120,
+    "meet": 30,
+    "f1": 70,
+    "f2": 96,
+    "f3": 110,
+    "f4": 48,
+    "v0": 1,
+    "v1": 84,
+    "v2": 48,
+    "o0": 1,
+    "o1": 60
+   },
+   "loops": {
+    "friends": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "tables": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "slots": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "world": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "vip": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "outro": {
+     "seconds": 23.4,
+     "start": 0.6
+    }
+   }
+  },
+  "wide": {
+   "w": 640,
+   "h": 360,
+   "ring": 96,
+   "hero": 48.0,
+   "seqs": {
+    "dive": 120,
+    "meet": 30,
+    "f1": 70,
+    "f2": 96,
+    "f3": 110,
+    "f4": 48,
+    "v0": 1,
+    "v1": 84,
+    "v2": 48,
+    "o0": 1,
+    "o1": 60
+   },
+   "loops": {
+    "friends": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "tables": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "slots": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "world": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "vip": {
+     "seconds": 7.4,
+     "start": 0.6
+    },
+    "outro": {
+     "seconds": 23.4,
+     "start": 0.6
+    }
+   }
+  }
+ },
+ "order": [
+  "dive",
+  "meet",
+  "f1",
+  "f2",
+  "f3",
+  "f4",
+  "v0",
+  "v1",
+  "v2",
+  "o0",
+  "o1"
+ ],
+ "lands": {
+  "meet": "friends",
+  "f1": "tables",
+  "f2": "slots",
+  "f3": "world",
+  "v1": "vip",
+  "o1": "outro"
+ },
+ "rest": 4,
+ "cal": 16
+}
