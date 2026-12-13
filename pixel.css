@@ -417,3 +417,36 @@ p { margin: 0 0 12px; }
   .crown, .cue i { animation: none; }
   .store:hover { transform: none; }
 }
+
+/* THE SCREENSHOTS: the App Store set in two strips that scroll sideways under a
+   finger, snapping a picture at a time. Like the headset row they break out of
+   the column on a wide screen. A tap opens the viewer (lightbox.css). */
+.shots-head { margin: 40px 0 16px; color: var(--px-gold-4); font: 400 36px/1 var(--px-label); text-transform: uppercase; text-shadow: var(--px-ink-edge); }
+.shotstrip {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(1560px, 100vw);
+  display: grid; grid-auto-flow: column; gap: 16px;
+  padding: 4px max(16px, calc((100vw - 1560px) / 2 + 16px)) 20px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 16px;
+  scrollbar-color: var(--px-dusk) transparent;
+}
+.shotstrip.phone { grid-auto-columns: clamp(150px, 42vw, 220px); }
+.shotstrip.wide { grid-auto-columns: clamp(280px, 82vw, 520px); }
+.sshot {
+  display: block; scroll-snap-align: start;
+  border: 4px solid var(--px-void); box-shadow: 0 0 0 4px var(--px-dusk);
+  background: var(--px-ink);
+  transition: transform 120ms steps(2);
+}
+.sshot:hover { transform: translateY(-4px); box-shadow: 0 0 0 4px var(--px-gold-4); }
+.sshot:focus-visible { outline: 4px solid var(--px-teal); outline-offset: 4px; }
+.sshot img { display: block; width: 100%; height: auto; image-rendering: auto; }
+@media (min-width: 1200px) {
+  /* Wide screens fit every phone picture in one row without scrolling. */
+  .shotstrip.phone { grid-auto-flow: row; grid-template-columns: repeat(10, 1fr); overflow: visible; }
+}
+@media (min-width: 1200px) {
+  /* …and lay the headset pictures out three to a row, so nothing hides off the side. */
+  .shotstrip.wide { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; width: min(1560px, calc(100vw - 128px)); padding-left: 0; padding-right: 0; }
+}

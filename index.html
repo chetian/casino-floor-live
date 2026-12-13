@@ -34,7 +34,8 @@
   <!-- The app's own faces (SIL OFL, licences in fonts/). -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/Jersey10-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Jersey15-Regular.woff2" crossorigin />
-  <link rel="stylesheet" href="pixel.css?v=20261212f" />
+  <link rel="stylesheet" href="pixel.css?v=20261213" />
+  <link rel="stylesheet" href="lightbox.css?v=20261213" />
   <!-- The landing's first picture, in the screen's shape (film.js). -->
   <link rel="preload" as="image" type="image/avif" href="film/tall/ring/000.avif?v=20261212f" media="(orientation: portrait)" />
   <link rel="preload" as="image" type="image/avif" href="film/wide/ring/000.avif?v=20261212f" media="(orientation: landscape)" />
@@ -287,21 +288,56 @@
           <p class="lede">The same tower on Apple&nbsp;Vision&nbsp;Pro, three ways: in a window, as a model on your table, or life size around you.</p>
           <!-- THE HEADSET'S PICTURES: frames from a capture on the headset, 1600 x 900.
                To change one, replace its file in vision/ (same name) and bump ?v=. -->
-          <div class="vshots">
+          <div class="vshots" data-gallery>
             <figure class="vshot has-shot">
-              <a href="vision/window.jpg?v=20261212" target="_blank" rel="noopener"><img src="vision/window.jpg?v=20261212" alt="Casino Floor Live! on Apple Vision Pro in Window mode: the casino floor playing on a retro television set floating in a dark room, with WINDOW, TABLETOP and WALK IN buttons under it." width="1600" height="900" loading="lazy" /></a>
+              <a href="vision/window.jpg?v=20261212" data-view data-caption="Window: the floor on a screen in your room"><img src="vision/window.jpg?v=20261212" alt="Casino Floor Live! on Apple Vision Pro in Window mode: the casino floor playing on a retro television set floating in a dark room, with WINDOW, TABLETOP and WALK IN buttons under it." width="1600" height="900" loading="lazy" /></a>
               <figcaption><b>Window</b><span>The floor on a screen in your room</span></figcaption>
             </figure>
             <figure class="vshot has-shot">
-              <a href="vision/tabletop.jpg?v=20261212" target="_blank" rel="noopener"><img src="vision/tabletop.jpg?v=20261212" alt="Casino Floor Live! on Apple Vision Pro in Tabletop mode: the whole casino floor as a lit model standing in a room, its neon signs, tables, Christmas tree and city towers in miniature." width="1600" height="900" loading="lazy" /></a>
+              <a href="vision/tabletop.jpg?v=20261212" data-view data-caption="Tabletop: the whole storey as a model on your table"><img src="vision/tabletop.jpg?v=20261212" alt="Casino Floor Live! on Apple Vision Pro in Tabletop mode: the whole casino floor as a lit model standing in a room, its neon signs, tables, Christmas tree and city towers in miniature." width="1600" height="900" loading="lazy" /></a>
               <figcaption><b>Tabletop</b><span>The whole storey as a model on your table</span></figcaption>
             </figure>
             <figure class="vshot has-shot">
-              <a href="vision/walk-in.jpg?v=20261212" target="_blank" rel="noopener"><img src="vision/walk-in.jpg?v=20261212" alt="Casino Floor Live! on Apple Vision Pro in Walk In mode: standing on the casino carpet at life size, tables and neon signs all round and the city's towers overhead." width="1600" height="900" loading="lazy" /></a>
+              <a href="vision/walk-in.jpg?v=20261212" data-view data-caption="Walk in: life size, through your own eyes"><img src="vision/walk-in.jpg?v=20261212" alt="Casino Floor Live! on Apple Vision Pro in Walk In mode: standing on the casino carpet at life size, tables and neon signs all round and the city's towers overhead." width="1600" height="900" loading="lazy" /></a>
               <figcaption><b>Walk in</b><span>Life size, through your own eyes</span></figcaption>
             </figure>
           </div>
           <a class="btn btn-quiet as-is" href="/vision-pro">More about Apple Vision Pro</a>
+        </div>
+
+        <!-- THE SCREENSHOTS: the 2.0 App Store set. A tap opens the picture on
+             the page (lightbox.js), never the bare file. The art is
+             screens/<device>/<frame>-s.webp (strip) and <frame>.webp (viewer),
+             cut from the store PNGs with cwebp; bump ?v= when one changes. -->
+        <div class="band t-gold" id="screenshots">
+          <p class="kicker as-is">Screenshots</p>
+          <h2>Take a look</h2>
+          <p class="lede">The App Store pictures, straight from the game. Tap one to see it big.</p>
+          <h3 class="shots-head">iPhone</h3>
+          <div class="shotstrip phone" data-gallery>
+              <a class="sshot" href="screens/iphone/01-explore.webp?v=20261213" data-view data-caption="Explore a whole casino"><img src="screens/iphone/01-explore-s.webp?v=20261213" alt="The casino tower at night, the High Roller airship over its roof: four floors of games, bars and rides." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/02-online.webp?v=20261213" data-view data-caption="Play online with friends"><img src="screens/iphone/02-online-s.webp?v=20261213" alt="Friends Maya, Jules and Theo on the Grand Floor by the prize wheel: up to 10 players a room." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/03-slots.webp?v=20261213" data-view data-caption="Spin the slots"><img src="screens/iphone/03-slots-s.webp?v=20261213" alt="The Lucky 7s slot machine paying a big win of $244." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/04-blackjack.webp?v=20261213" data-view data-caption="Beat the dealer"><img src="screens/iphone/04-blackjack-s.webp?v=20261213" alt="Blackjack: the dealer busts and your ace and king win $38." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/05-roulette.webp?v=20261213" data-view data-caption="Place your bets"><img src="screens/iphone/05-roulette-s.webp?v=20261213" alt="The roulette wheel landing on 22 black." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/06-games.webp?v=20261213" data-view data-caption="30+ games, one casino"><img src="screens/iphone/06-games-s.webp?v=20261213" alt="A wall of the games: slots, blackjack, roulette, pinball, plinko, coin pushers, pool, craps and more." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/07-first-person.webp?v=20261213" data-view data-caption="Step inside, first person"><img src="screens/iphone/07-first-person-s.webp?v=20261213" alt="Standing in first person at the Starlight Wheel, the ferris wheel on the boardwalk." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/08-car.webp?v=20261213" data-view data-caption="Fly over the city"><img src="screens/iphone/08-car-s.webp?v=20261213" alt="Lady Luck, the flying car, over the city with its lights board on the dash. VIP members drive, anybody rides." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/09-vip.webp?v=20261213" data-view data-caption="VIP islands in the sky"><img src="screens/iphone/09-vip-s.webp?v=20261213" alt="The High Roller's islands in the sky around the airship, for VIP members." width="440" height="956" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/iphone/10-photo.webp?v=20261213" data-view data-caption="Snap it, share it"><img src="screens/iphone/10-photo-s.webp?v=20261213" alt="The darkroom: a photo of the casino with filters, stickers, words and frames." width="440" height="956" loading="lazy" decoding="async" /></a>
+          </div>
+          <h3 class="shots-head as-is">Apple Vision Pro</h3>
+          <div class="shotstrip wide" data-gallery>
+              <a class="sshot" href="screens/vision/01-tabletop.webp?v=20261213" data-view data-caption="A whole casino on your table"><img src="screens/vision/01-tabletop-s.webp?v=20261213" alt="The casino tower as a lit model on a table in a living room, on Apple Vision Pro." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/02-walk-in.webp?v=20261213" data-view data-caption="Walk in, life size"><img src="screens/vision/02-walk-in-s.webp?v=20261213" alt="Walking the casino floor life size in full immersion, giant playing cards overhead." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/03-blackjack.webp?v=20261213" data-view data-caption="Beat the dealer"><img src="screens/vision/03-blackjack-s.webp?v=20261213" alt="A blackjack table standing in a living room." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/04-pinball.webp?v=20261213" data-view data-caption="Pinball by hand"><img src="screens/vision/04-pinball-s.webp?v=20261213" alt="The pinball machine, its flippers pressed with your own hands." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/05-palm.webp?v=20261213" data-view data-caption="The menu in your palm"><img src="screens/vision/05-palm-s.webp?v=20261213" alt="The game's menu opened on an open palm." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/06-online.webp?v=20261213" data-view data-caption="Play online with friends"><img src="screens/vision/06-online-s.webp?v=20261213" alt="The casino floor with friends playing from iPhone, iPad and Android." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/07-car.webp?v=20261213" data-view data-caption="Fly over the city"><img src="screens/vision/07-car-s.webp?v=20261213" alt="Lady Luck, the flying car, over the city." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/08-window.webp?v=20261213" data-view data-caption="Or play it in a window"><img src="screens/vision/08-window-s.webp?v=20261213" alt="The casino on a screen in the room." width="960" height="540" loading="lazy" decoding="async" /></a>
+              <a class="sshot" href="screens/vision/09-photo.webp?v=20261213" data-view data-caption="Snap it, save it"><img src="screens/vision/09-photo-s.webp?v=20261213" alt="Carrying the camera through the casino." width="960" height="540" loading="lazy" decoding="async" /></a>
+          </div>
         </div>
 
         <div class="band get" id="get">
@@ -359,5 +395,6 @@
   </footer>
 
   <script src="film.js?v=20261212f" defer></script>
+  <script src="lightbox.js?v=20261213" defer></script>
 </body>
 </html>
