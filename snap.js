@@ -56,8 +56,9 @@
   function glide(to) {
     var y0 = window.pageYOffset, dy = to - y0;
     if (Math.abs(dy) < 2) return;
-    // Longer flights take longer, within reason: a stop to the next (about three screens) is ~3 s, 4.5 s at most.
-    var dur = Math.max(1400, Math.min(4500, 1000 + 650 * Math.abs(dy) / vh()));
+    // Longer flights take longer: a stop to the next (about three screens) is ~5.6 s, 9 s at most
+    // (Dan, 12-13: "still way too fast, double it").
+    var dur = Math.max(2800, Math.min(9000, 2000 + 1300 * Math.abs(dy) / vh()));
     var t0 = performance.now();
     anim = { to: to };
     (function frame(now) {
