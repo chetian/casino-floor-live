@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Casino Game for Apple Vision Pro | Casino Floor Live!</title>
-  <meta name="description" content="A whole casino floor sitting in your room on Apple Vision Pro. Pull a slot machine out to full size, walk the floor, and share it with friends on iPhone, iPad and Android. Free, 18+." />
+  <meta name="description" content="The whole Casino Floor Live! 2.0 casino in your room on Apple Vision Pro: in a window, as a model on your table, or life size around you. Pull a game out into the room and play it by hand, with friends on iPhone, iPad and Android. Free, 18+." />
   <link rel="canonical" href="https://casinofloor.live/vision-pro" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0a0612" />
@@ -12,19 +12,19 @@
   <meta property="og:site_name" content="Casino Floor Live!" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Casino Floor Live! on Apple Vision Pro" />
-  <meta property="og:description" content="A whole casino floor sitting in your room. Pull a slot machine out to full size, walk the floor, and share it with friends playing on iPhone, iPad and Android." />
+  <meta property="og:description" content="The whole casino in your room: in a window, as a model on your table, or life size around you. Play by hand, with friends on iPhone, iPad and Android." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://casinofloor.live/vision-pro" />
-  <meta property="og:image" content="https://casinofloor.live/og-image.jpg?v=20261115" />
+  <meta property="og:image" content="https://casinofloor.live/og-vision.jpg?v=20261213" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The Casino Floor Live! app icon and name beside the app's TV airing Fight Night, with characters from the cast crowding the set: play a live casino with your friends on iPhone, iPad, Android and Apple Vision Pro." />
+  <meta property="og:image:alt" content="Casino Floor Live! on Apple Vision Pro: the whole casino as a lit pixel model standing in a living room, its neon signs, tables and city towers in miniature." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Casino Floor Live! on Apple Vision Pro" />
-  <meta name="twitter:description" content="A whole casino floor sitting in your room. Pull a slot machine out to full size, walk the floor, and share it with friends playing on iPhone, iPad and Android." />
-  <meta name="twitter:image" content="https://casinofloor.live/og-image.jpg?v=20261115" />
-  <meta name="twitter:image:alt" content="The Casino Floor Live! app icon and name beside the app's TV airing Fight Night, with characters from the cast crowding the set: play a live casino with your friends on iPhone, iPad, Android and Apple Vision Pro." />
+  <meta name="twitter:description" content="The whole casino in your room: in a window, as a model on your table, or life size around you. Play by hand, with friends on iPhone, iPad and Android." />
+  <meta name="twitter:image" content="https://casinofloor.live/og-vision.jpg?v=20261213" />
+  <meta name="twitter:image:alt" content="Casino Floor Live! on Apple Vision Pro: the whole casino as a lit pixel model standing in a living room, its neon signs, tables and city towers in miniature." />
   <link rel="icon" href="favicon.ico?v=20261212" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="favicon-96.png?v=20261212" type="image/png" sizes="96x96" />
   <link rel="icon" href="favicon-192.png?v=20261212" type="image/png" sizes="192x192" />
@@ -32,6 +32,21 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261212" />
   <link rel="stylesheet" href="styles.css?v=20261125" />
   <link rel="stylesheet" href="pixel-theme.css?v=20261212" />
+  <link rel="stylesheet" href="lightbox.css?v=20261213" />
+  <style>
+    /* The 2.0 page: three modes as pictures, the store set as a gallery. */
+    .modes { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 860px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+    .mode { margin: 0; }
+    .mode a { display: block; }
+    .mode img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .mode h3 { margin: 14px 0 6px; }
+    .mode p { margin: 0; color: var(--cream-dim); }
+    .vgallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .vgallery a { display: block; }
+    .vgallery img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .visor a { display: block; }
+  </style>
   <!-- The phone's store comes first: Android gets Google Play, an iPhone or an
        iPad the App Store, before the first paint. The "Get it free" links
        follow it. -->
@@ -97,7 +112,7 @@
       <div class="page-head">
         <span class="eyebrow center">Apple Vision Pro</span>
         <h1>Casino Floor Live! on Apple&nbsp;Vision&nbsp;Pro</h1>
-        <p class="lede">Most casino apps on Vision Pro are a flat window with reels in it. This one puts the actual floor in your room — tables, machines, carpet, other players — sitting on your coffee table while your living room stays where it is.</p>
+        <p class="lede">The whole casino, in your room. Play it in a window, set it on your table as a lit model, or walk in at life size. Friends on iPhone, iPad and Android walk the same floor with you.</p>
         <div class="hero-cta stores">
           <a class="store store-apple" href="https://apps.apple.com/app/id6794734494" rel="noopener"><img src="badges/app-store.svg" alt="Download on the App Store" width="120" height="40" /></a>
         </div>
@@ -112,10 +127,7 @@
     <section>
       <div class="wrap">
         <figure class="visor">
-          <picture>
-            <source srcset="shot-vision.webp" type="image/webp" />
-            <img src="shot-vision.jpg" alt="The Casino Floor Live! casino floor rendered as a miniature diorama sitting in a real backyard, seen through Apple Vision Pro passthrough — tables, slot machines, the high-limit room and other players are all visible in the grass." width="1600" height="900" fetchpriority="high" />
-          </picture>
+          <a href="vision/tabletop.jpg?v=20261212" data-view data-caption="Tabletop: the whole storey as a model in your room"><img src="vision/tabletop.jpg?v=20261212" alt="The Casino Floor Live! casino as a lit pixel model standing in a room on Apple Vision Pro: neon signs, tables, a Christmas tree and the city's towers in miniature." width="1600" height="900" fetchpriority="high" /></a>
           <figcaption>Captured on Apple Vision Pro.</figcaption>
         </figure>
       </div>
@@ -125,17 +137,24 @@
 
     <section>
       <div class="wrap">
-        <h2 class="section-title">A real object, not a window</h2>
-        <p class="section-sub">Passthrough stays on the whole time. The floor is a thing in your space that you lean over and walk around, and it holds its place when you look away.</p>
-        <div class="prose">
-          <h3>Put it wherever you want it</h3>
-          <p>Drop the floor on a coffee table, a kitchen island, a rug, or the lawn. It sits where you put it and stays there — you can get up, walk to the other side, and crouch down to look along the aisle between the slot banks.</p>
-
-          <h3>Size it from pocket to room-scale</h3>
-          <p>Pinch and pull a corner to resize. Small enough to sit beside a laptop, or big enough that the high-limit room takes up half the living room. Everything scales together, so the tables and the characters stay in proportion at any size.</p>
-
-          <h3>The floor keeps running while you watch</h3>
-          <p>It isn't a still model. Characters walk table to table, the machines light up when somebody hits, and if friends are in the room with you their characters are moving around down there in real time.</p>
+        <h2 class="section-title">Three ways to play</h2>
+        <p class="section-sub">Switch between them any time.</p>
+        <div class="modes" data-gallery>
+          <figure class="mode">
+            <a href="vision/window.jpg?v=20261212" data-view data-caption="Window: the floor on a screen in your room"><img src="vision/window.jpg?v=20261212" alt="Window mode: the casino floor playing on a screen floating in a dark room." width="1600" height="900" loading="lazy" /></a>
+            <h3>Window</h3>
+            <p>The game on a screen you can put anywhere in your room, just like on an iPad.</p>
+          </figure>
+          <figure class="mode">
+            <a href="vision/tabletop.jpg?v=20261212" data-view data-caption="Tabletop: the whole storey as a model on your table"><img src="vision/tabletop.jpg?v=20261212" alt="Tabletop mode: the whole casino floor as a lit model standing in a room." width="1600" height="900" loading="lazy" /></a>
+            <h3>Tabletop</h3>
+            <p>A whole floor of the tower stands in your room as a lit model, with the weather rolling over it. Lean in to look along the aisles.</p>
+          </figure>
+          <figure class="mode">
+            <a href="vision/walk-in.jpg?v=20261212" data-view data-caption="Walk in: life size, through your own eyes"><img src="vision/walk-in.jpg?v=20261212" alt="Walk In mode: standing on the casino carpet at life size, with tables and neon signs all around." width="1600" height="900" loading="lazy" /></a>
+            <h3>Walk in</h3>
+            <p>Full immersion. Stand on the carpet at life size, walk the floor in first person and look up at the city's towers.</p>
+          </figure>
         </div>
       </div>
     </section>
@@ -144,29 +163,49 @@
 
     <section>
       <div class="wrap">
-        <h2 class="section-title">Pull a machine off the floor</h2>
-        <p class="section-sub">The part that only works in a headset: reach into the diorama, take a cabinet out, and it grows to full size in front of you.</p>
+        <h2 class="section-title">Play it with your hands</h2>
+        <p class="section-sub">No controllers. Look at something and pinch.</p>
         <div class="grid vision-grid">
           <div class="card">
             <div class="ico"><img src="sprites/emblems/slotMachine.webp" alt="" width="128" height="128" /></div>
-            <h3>Grab it and it grows</h3>
-            <p>Take any slot cabinet off the miniature floor and it comes up to full height in your room — a real machine you stand at, not a panel you tap. Plinko and the coin pushers stand life size too, and Lefty's stand opens life size beside you.</p>
+            <h3>Pull a game into the room</h3>
+            <p>Pinch a game on the model and lift it out. It stands in your room at full size with its own controls beside it, and you can have more than one out at once.</p>
           </div>
           <div class="card">
             <div class="ico"><img src="sprites/emblems/aceCard.webp" alt="" width="128" height="128" /></div>
-            <h3>Walk up to a table</h3>
-            <p>Table games open the same way, baccarat's new table included. Sit down, play the hand at proper size, and the floor carries on behind you the whole time.</p>
+            <h3>Sit down at a table</h3>
+            <p>Blackjack, roulette, craps, poker and the rest, dealt in front of you. Hit, stand, double and split with a pinch.</p>
           </div>
           <div class="card">
-            <div class="ico"><img src="sprites/emblems/compass.webp" alt="" width="128" height="128" /></div>
-            <h3>Look, then tap</h3>
-            <p>Look at a spot on the floor and tap your fingers — your character walks there on foot. No teleporting, no controllers, nothing strapped to your hands.</p>
+            <div class="ico"><img src="sprites/emblems/goldenCup.webp" alt="" width="128" height="128" /></div>
+            <h3>Pinball by hand</h3>
+            <p>Press the pinball machine's flippers with your own hands, and chase the high score on the Game Center leaderboard.</p>
           </div>
           <div class="card">
             <div class="ico"><img src="sprites/emblems/floorMap.webp" alt="" width="128" height="128" /></div>
-            <h3>Put it back</h3>
-            <p>Done with a machine? Send it back down to the floor and go find another one. Nothing is a menu you have to back out of.</p>
+            <h3>The menu in your palm</h3>
+            <p>Open your hand and the game's menu is there. Carry a camera through the casino and save the shot.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Screenshots</h2>
+        <p class="section-sub">Captured on Apple Vision Pro. Tap one to see it big.</p>
+        <div class="vgallery" data-gallery>
+          <a href="screens/vision/01-tabletop.webp?v=20261213" data-view data-caption="A whole casino on your table"><img src="screens/vision/01-tabletop-s.webp?v=20261213" alt="The casino tower as a model on a table in a living room." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/02-walk-in.webp?v=20261213" data-view data-caption="Walk in, life size"><img src="screens/vision/02-walk-in-s.webp?v=20261213" alt="Walking the casino floor life size in full immersion." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/03-blackjack.webp?v=20261213" data-view data-caption="Beat the dealer"><img src="screens/vision/03-blackjack-s.webp?v=20261213" alt="A blackjack table standing in a living room." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/04-pinball.webp?v=20261213" data-view data-caption="Pinball by hand"><img src="screens/vision/04-pinball-s.webp?v=20261213" alt="The pinball machine, its flippers pressed with your hands." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/05-palm.webp?v=20261213" data-view data-caption="The menu in your palm"><img src="screens/vision/05-palm-s.webp?v=20261213" alt="The game's menu on an open palm." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/06-online.webp?v=20261213" data-view data-caption="Play online with friends"><img src="screens/vision/06-online-s.webp?v=20261213" alt="The casino floor with friends playing from iPhone, iPad and Android." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/07-car.webp?v=20261213" data-view data-caption="Fly over the city"><img src="screens/vision/07-car-s.webp?v=20261213" alt="Lady Luck, the flying car, over the city." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/08-window.webp?v=20261213" data-view data-caption="Or play it in a window"><img src="screens/vision/08-window-s.webp?v=20261213" alt="The casino on a screen in the room." width="960" height="540" loading="lazy" /></a>
+          <a href="screens/vision/09-photo.webp?v=20261213" data-view data-caption="Snap it, save it"><img src="screens/vision/09-photo-s.webp?v=20261213" alt="Carrying the camera through the casino." width="960" height="540" loading="lazy" /></a>
         </div>
       </div>
     </section>
@@ -178,19 +217,17 @@
         <div class="showcase">
           <div class="showcase-art">
             <div class="phone">
-              <picture>
-                <img src="clips/floor.webp" alt="The same casino floor on iPhone: the craps, dice, horse racing, blackjack and roulette tables, the Dragon's Hoard slots, and the high-limit room up the stairs." width="460" height="1000" loading="lazy" />
-              </picture>
+              <a href="screens/iphone/02-online.webp?v=20261213" data-view data-caption="The same floor on iPhone"><img src="screens/iphone/02-online-s.webp?v=20261213" alt="The same casino on iPhone: friends Maya, Jules and Theo on the Grand Floor by the prize wheel." width="440" height="956" loading="lazy" /></a>
             </div>
           </div>
           <div>
             <span class="eyebrow">One floor, every device</span>
             <h2>Your friends don't need a headset</h2>
-            <p>Vision Pro joins the exact same live rooms as iPhone, iPad and Android — not a separate lobby, not a spectator mode. Up to 10 people share one floor regardless of what they're playing on.</p>
+            <p>Vision Pro joins the same live rooms as iPhone, iPad and Android. It isn't a separate lobby or a spectator mode: up to 10 people share one floor, whatever they play on.</p>
             <ul>
-              <li><strong>They see you.</strong> Your character walks the floor for everyone else the same way theirs do for you.</li>
-              <li><strong>Same tables, same chat.</strong> Sit down together, talk at the table, and watch each other win and bust in real time.</li>
-              <li><strong>Invites go through Game Center.</strong> One invite, everybody lands on the same floor.</li>
+              <li><strong>They see you.</strong> You walk the floor for everyone else, with your name over your head, the same way they do for you.</li>
+              <li><strong>Same tables.</strong> Sit down together and watch each other win and bust in real time.</li>
+              <li><strong>Bring them in.</strong> Open a private room and share its code or link.</li>
             </ul>
             <p><a href="/play-with-friends">More on playing with friends →</a></p>
           </div>
@@ -206,9 +243,9 @@
         <div class="prose">
           <ul>
             <li><strong>Apple Vision Pro</strong> running <strong>visionOS 26 or later</strong>.</li>
-            <li><strong>Free to download.</strong> No ads, no subscription, and chips are never for sale.</li>
-            <li><strong>Game Center</strong> if you want to play with friends. Solo play needs no sign-in at all.</li>
-            <li><strong>Rated 18+.</strong> It's a casino, played entirely with virtual chips — <a href="/age-rating">here's exactly what's in it</a>.</li>
+            <li><strong>Free to download.</strong> No ads, and chips are never for sale. A VIP membership and character packs are optional.</li>
+            <li><strong>An internet connection</strong> to play online with friends.</li>
+            <li><strong>Rated 18+.</strong> It's a casino, played entirely with virtual chips. <a href="/age-rating">Here's exactly what's in it</a>.</li>
           </ul>
         </div>
       </div>
@@ -220,14 +257,14 @@
       <div class="wrap">
         <div class="get-band">
           <img class="get-icon" src="apple-touch-icon.png?v=20261212" alt="" width="96" height="96" loading="lazy" />
-          <h2>Put the casino on your table</h2>
-          <p>Free on Apple&nbsp;Vision&nbsp;Pro, iPhone and iPad. Virtual chips only — no real money anywhere in it.</p>
+          <h2>Put the casino in your room</h2>
+          <p>Free on Apple&nbsp;Vision&nbsp;Pro, iPhone and iPad. Virtual chips only, with no real money anywhere in it.</p>
           <div class="stores">
             <a class="store store-apple" href="https://apps.apple.com/app/id6794734494" rel="noopener"><img src="badges/app-store.svg" alt="Download on the App Store" width="120" height="40" /></a>
           </div>
         </div>
         <div class="more-links" style="margin-top: 44px;">
-          <a href="/games">All 14 games →</a>
+          <a href="/games">All the games →</a>
           <a href="/play-with-friends">Playing with friends →</a>
           <a href="/age-rating">Is it real gambling? →</a>
         </div>
@@ -259,5 +296,6 @@
       <p class="footer-note">Apple, the Apple logo, iPhone, iPad and Apple Vision Pro are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
   </footer>
+  <script src="lightbox.js?v=20261213" defer></script>
 </body>
 </html>
