@@ -51,12 +51,13 @@
 
   // ---- The glide ----
   var anim = null, quietUntil = 0;
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  // Sine in-out: its fastest moment is half the old cubic's, so the flight never rushes (Dan, 12-13: "too fast").
+  function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
   function glide(to) {
     var y0 = window.pageYOffset, dy = to - y0;
     if (Math.abs(dy) < 2) return;
-    // Longer flights take longer, within reason: about 1.4 s a screen's worth, 2.8 s at most.
-    var dur = Math.max(900, Math.min(2800, 700 + 380 * Math.abs(dy) / vh()));
+    // Longer flights take longer, within reason: a stop to the next (about three screens) is ~3 s, 4.5 s at most.
+    var dur = Math.max(1400, Math.min(4500, 1000 + 650 * Math.abs(dy) / vh()));
     var t0 = performance.now();
     anim = { to: to };
     (function frame(now) {
