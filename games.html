@@ -32,6 +32,13 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261212" />
   <link rel="stylesheet" href="styles.css?v=20261125" />
   <link rel="stylesheet" href="pixel-theme.css?v=20261212" />
+  <link rel="stylesheet" href="lightbox.css?v=20261213" />
+  <style>
+    .ggallery { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 760px) { .ggallery { grid-template-columns: repeat(3, 1fr); } }
+    .ggallery a { display: block; }
+    .ggallery img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  </style>
   <!-- The phone's store comes first: Android gets Google Play, an iPhone or an
        iPad the App Store, before the first paint. The "Get it free" links
        follow it. -->
@@ -124,6 +131,26 @@
           <div class="game-chip"><span><img src="sprites/emblems/treasureChest.webp" alt="" width="128" height="128" /></span><a href="#coin-pusher">Coin Pushers</a></div>
           <div class="game-chip"><span><img src="sprites/emblems/goldenCup.webp" alt="" width="128" height="128" /></span><a href="#shell-game">Shell Game</a></div>
           <div class="game-chip"><span><img src="sprites/emblems/vaultDoor.webp" alt="" width="128" height="128" /></span><a href="#mines">Mines</a></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">See them up close</h2>
+        <p class="section-sub">Straight from the game on iPad. Tap one to see it big.</p>
+        <div class="ggallery" data-gallery>
+          <a href="screens/games/blackjack.webp?v=20261213" data-view data-caption="Blackjack"><img src="screens/games/blackjack-s.webp?v=20261213" alt="Blackjack: the dealer busts and the hand wins." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/roulette.webp?v=20261213" data-view data-caption="Roulette"><img src="screens/games/roulette-s.webp?v=20261213" alt="The roulette wheel landing on 16 red." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/craps.webp?v=20261213" data-view data-caption="Craps"><img src="screens/games/craps-s.webp?v=20261213" alt="The craps table with the point on five." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/slots.webp?v=20261213" data-view data-caption="Lucky 7s"><img src="screens/games/slots-s.webp?v=20261213" alt="The Lucky 7s slot machine paying a big win." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/cosmic.webp?v=20261213" data-view data-caption="Cosmic Cash"><img src="screens/games/cosmic-s.webp?v=20261213" alt="The Cosmic Cash slot machine in its tractor beam bonus." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/plinko.webp?v=20261213" data-view data-caption="Plinko"><img src="screens/games/plinko-s.webp?v=20261213" alt="Plinko balls dropping into the edge buckets." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/pusher.webp?v=20261213" data-view data-caption="Treasure Cove coin pusher"><img src="screens/games/pusher-s.webp?v=20261213" alt="The Treasure Cove coin pusher paying a $5,000 jackpot." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/pinball.webp?v=20261213" data-view data-caption="Pinball: Fourth & Goal"><img src="screens/games/pinball-s.webp?v=20261213" alt="The Fourth & Goal pinball machine, its red zone lit." width="400" height="534" loading="lazy" /></a>
+          <a href="screens/games/pool.webp?v=20261213" data-view data-caption="Pool"><img src="screens/games/pool-s.webp?v=20261213" alt="A game of pool won on the eight ball." width="400" height="534" loading="lazy" /></a>
         </div>
       </div>
     </section>
@@ -367,5 +394,6 @@
       <p class="footer-note">Apple, the Apple logo, iPhone, iPad and Apple Vision Pro are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play, the Google Play logo and Android are trademarks of Google LLC.</p>
     </div>
   </footer>
+  <script src="lightbox.js?v=20261213" defer></script>
 </body>
 </html>
