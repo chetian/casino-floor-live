@@ -367,7 +367,12 @@
     function paint(now) {
       var live = null, a = null, b = null, mix = 0, key;
       if (showing && fresh(showing)) live = showing;
-      else if (onHero && hero && hero.playing && !heroWait && fresh(hero)) live = hero;
+      // Once the turn has shown a picture it owns the landing. A frame arriving for
+      // later clears lastKey (load()); between two of the turn's frames that used to
+      // put the ring's still of where the lap starts back up, so the tower jumped
+      // back and forth while the page loaded. Now it redraws the turn where it is.
+      else if (onHero && hero && hero.playing && !heroWait &&
+               (fresh(hero) || (hero.shown > 0 && hero.el.readyState >= 2 && lastKey.indexOf('reel:hero') !== 0))) live = hero;
       if (showing && !live) { if (!fade) return; }
       if (live) {
         key = 'reel:' + live.name + ':' + live.shown + ':' + live.el.currentTime;
