@@ -96,6 +96,7 @@
     var pic = wctx.createImageData(W, H);
     var clean = new Uint8ClampedArray(W * H * 4);   // the last picture, before the posterise
     var held = new Uint8ClampedArray(W * H * 4);    // what a dissolve leaves from
+    var wanted = new Uint8ClampedArray(W * H * 4);  // the last picture a dissolve goes to (unmixed)
     var drawn = false, lastKey = '', k = 1;
 
     function fit() {
@@ -412,8 +413,12 @@
         data = put(wctx, a.img);
         if (b) blend(data.data, put(sctx, b.img).data, mix);
       } else {
-        data = wctx.getImageData(0, 0, W, H); data.data.set(clean);
+        // Nothing new (a loop between two of its frames): the last picture wanted, not
+        // what is on the glass, or a fade would mix itself back toward where it left
+        // from on every frame the video had nothing new and flicker between the two.
+        data = wctx.getImageData(0, 0, W, H); data.data.set(wanted);
       }
+      wanted.set(data.data);
       if (fade) {
         // Out of what was held, into what is wanted: a true cross-fade, eased at both
         // ends, made before the posterise so the dither moves through the colours.
