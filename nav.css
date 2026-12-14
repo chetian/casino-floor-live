@@ -1,0 +1,149 @@
+/* Casino Floor Live! — the top row, the same on every page.
+
+   One markup (see any page's <header class="sitenav">), one look, loaded last
+   so neither pixel.css (the home page) nor styles.css + pixel-theme.css (the
+   rest) reach into it. It carries its own colours for the same reason.
+
+     phone      the crown, GAMES, DOWNLOAD
+     >= 900     the name, Games · Multiplayer · Vision Pro, GET IT FREE
+     >= 1180    and Support · 18+
+
+   On the home page it floats over the film (.over-film); everywhere else it
+   is a bar that sticks to the top. */
+
+.sitenav {
+  --sn-void: #0a0612;
+  --sn-ink: #150f24;
+  --sn-night: #231a3a;
+  --sn-dusk: #35285a;
+  --sn-plum: #4b2a5e;
+  --sn-gold: #f7c948;
+  --sn-gold-5: #c7861b;
+  --sn-gold-2: #fff1a8;
+  --sn-cream: #fff7e4;
+  --sn-teal: #2bd9c7;
+  --sn-edge: 4px 0 0 var(--sn-void), -4px 0 0 var(--sn-void), 0 4px 0 var(--sn-void), 0 -4px 0 var(--sn-void), 4px 4px 0 var(--sn-void), -4px 4px 0 var(--sn-void), 4px -4px 0 var(--sn-void), -4px -4px 0 var(--sn-void);
+  --sn-notch: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: var(--sn-ink);
+  border-bottom: 4px solid var(--sn-void);
+  box-shadow: inset 0 -4px 0 var(--sn-dusk);
+  font: 400 27px/1 "Jersey 15", "Jersey 10", "Impact", sans-serif;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+}
+.sitenav.over-film {
+  position: fixed;
+  left: 0; right: 0;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  background: none;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.sitenav.over-film > * { pointer-events: auto; }
+
+/* The crown on its plate; the name beside it once there is room. */
+.sn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 4px;
+  justify-content: center;
+  color: var(--sn-gold);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--sn-ink);
+  border: 4px solid var(--sn-void);
+  box-shadow: inset 0 0 0 4px var(--sn-dusk);
+  clip-path: var(--sn-notch);
+}
+.sn-brand:hover { color: var(--sn-gold-2); text-decoration: none; }
+.sn-crown {
+  width: 32px; height: 32px; flex: none;
+  background: url("sprites/emblem-crown.png") 0 0 / 1000% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: sn-twinkle 1.4s steps(1) infinite;
+}
+@keyframes sn-twinkle {
+  0% { background-position: 0% 0; } 10% { background-position: 11.111% 0; } 20% { background-position: 22.222% 0; }
+  30% { background-position: 33.333% 0; } 40% { background-position: 44.444% 0; } 50% { background-position: 55.556% 0; }
+  60% { background-position: 66.667% 0; } 70% { background-position: 77.778% 0; } 80% { background-position: 88.889% 0; }
+  90% { background-position: 100% 0; } 100% { background-position: 0% 0; }
+}
+.sn-name { display: none; }
+
+.sn-links { display: flex; align-items: center; gap: 8px; }
+
+/* Words in the row (wide screens). */
+.sn-link {
+  display: none;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 8px;
+  color: var(--sn-cream);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: var(--sn-edge);
+}
+.sn-link:hover { color: var(--sn-gold); text-decoration: none; }
+.sn-link[aria-current="page"] { color: var(--sn-gold); }
+.sn-as-is { text-transform: none; }          /* Apple's product name keeps its own case */
+.sn-age { min-height: 40px; padding: 0 8px; border: 4px solid var(--sn-dusk); text-shadow: none; }
+
+/* Slab buttons: GAMES (quiet) on a phone, and the store button always. */
+.sn-games,
+.sn-get {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px 8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 4px solid var(--sn-void);
+  clip-path: var(--sn-notch);
+  text-shadow: none;
+}
+.sn-games { color: var(--sn-cream); background: var(--sn-dusk); box-shadow: inset 0 -8px 0 var(--sn-night), inset 0 4px 0 var(--sn-plum); }
+.sn-games:hover { color: var(--sn-cream); background: var(--sn-plum); }
+.sn-games[aria-current="page"] { color: var(--sn-gold); }
+.sn-get { color: var(--sn-ink); background: var(--sn-gold); box-shadow: inset 0 -8px 0 var(--sn-gold-5), inset 0 4px 0 var(--sn-gold-2); }
+.sn-get:hover { color: var(--sn-ink); background: var(--sn-gold-2); text-decoration: none; }
+.sn-games:active, .sn-get:active { transform: translateY(4px); padding-bottom: 4px; }
+.sn-get:active { box-shadow: inset 0 -4px 0 var(--sn-gold-5), inset 0 4px 0 var(--sn-gold-2); }
+.sn-games:active { box-shadow: inset 0 -4px 0 var(--sn-night), inset 0 4px 0 var(--sn-plum); }
+.sitenav a:focus-visible { outline: 4px solid var(--sn-teal); outline-offset: 0; }
+.sn-long { display: none; }
+
+@media (min-width: 900px) {
+  .sitenav { padding-left: max(24px, calc((100% - 1280px) / 2)); padding-right: max(24px, calc((100% - 1280px) / 2)); }
+  .sitenav.over-film { padding-left: 24px; padding-right: 24px; }
+  .sn-brand { padding: 0 12px 0 8px; }
+  .sn-name { display: inline; }
+  .sn-link { display: inline-flex; }
+  .sn-wider { display: none; }
+  /* GAMES drops its slab and joins the words. */
+  .sn-games { min-height: 48px; padding: 0 8px; color: var(--sn-cream); background: none; border: 0; box-shadow: none; clip-path: none; text-shadow: var(--sn-edge); }
+  .sn-games:hover, .sn-games[aria-current="page"] { color: var(--sn-gold); background: none; }
+  .sn-games:active { transform: none; padding-bottom: 0; box-shadow: none; }
+  .sn-long { display: inline; }
+  .sn-short { display: none; }
+}
+@media (min-width: 1180px) {
+  .sn-wider { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) { .sn-crown { animation: none; } }

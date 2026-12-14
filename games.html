@@ -33,11 +33,55 @@
   <link rel="stylesheet" href="styles.css?v=20261125" />
   <link rel="stylesheet" href="pixel-theme.css?v=20261212" />
   <link rel="stylesheet" href="lightbox.css?v=20261213" />
+  <link rel="stylesheet" href="nav.css?v=20261213" />
   <style>
-    .ggallery { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
-    @media (min-width: 760px) { .ggallery { grid-template-columns: repeat(3, 1fr); } }
-    .ggallery a { display: block; }
-    .ggallery img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    /* The index: a tile per game, its emblem over its name. */
+    .gindex { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1100px; margin: 0 auto; }
+    .gindex > .gtile { flex: 0 0 140px; }
+    .gtile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      min-height: 120px; padding: 14px 8px 12px;
+      color: #fff7e4; font: 400 24px/1 var(--px-label); text-transform: uppercase; text-align: center; text-decoration: none;
+      background: var(--px-ink); border: 4px solid var(--px-void); box-shadow: inset 0 0 0 4px var(--px-dusk); clip-path: var(--px-notch);
+    }
+    .gtile img { width: 56px; height: 56px; image-rendering: pixelated; }
+    .gtile:hover { color: #f7c948; text-decoration: none; box-shadow: inset 0 0 0 4px #f7c948; }
+    .gtile:hover img { transform: translateY(-4px); }
+    @media (max-width: 520px) { .gindex { gap: 8px; } .gindex > .gtile { flex-basis: calc(50% - 4px); } .gtile { min-height: 104px; font-size: 22px; } .gtile img { width: 48px; height: 48px; } }
+
+    /* The gallery: every shot in a cabinet frame with its name on a sign above it. */
+    .ggallery { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 760px) { .ggallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+    .gshot {
+      display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 8px;
+      background: var(--px-ink); border: 4px solid var(--px-void); box-shadow: inset 0 0 0 4px var(--px-dusk); clip-path: var(--px-notch);
+    }
+    .gshot figcaption {
+      margin: 0 0 8px; padding: 6px 8px 8px;
+      color: #f7c948; font: 400 27px/1 var(--px-label); text-transform: uppercase; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background: var(--px-night); box-shadow: inset 0 -4px 0 var(--px-void);
+    }
+    .gshot a { display: block; line-height: 0; border: 4px solid var(--px-void); }
+    .gshot img { display: block; width: 100%; height: auto; }
+    .gshot:hover { box-shadow: inset 0 0 0 4px #f7c948; }
+    @media (max-width: 520px) { .ggallery { gap: 8px; } .gshot { padding: 4px; } .gshot figcaption { font-size: 20px; padding: 4px 4px 6px; margin-bottom: 4px; } }
+
+    /* The rules: a card per game, its emblem on the sign. */
+    .rules { display: grid; gap: 20px; max-width: 860px; margin: 0 auto; }
+    .rule {
+      scroll-margin-top: 84px;
+      background: var(--px-ink); border: 4px solid var(--px-void); box-shadow: inset 0 0 0 4px var(--px-dusk); clip-path: var(--px-notch);
+    }
+    .rule-head {
+      display: flex; align-items: center; gap: 12px;
+      margin: 4px 4px 0; padding: 10px 16px 12px;
+      background: var(--px-night); box-shadow: inset 0 -4px 0 var(--px-void);
+    }
+    .rule-head img { width: 48px; height: 48px; flex: none; image-rendering: pixelated; }
+    .rule-head h3 { margin: 0; padding: 0; border: 0; color: #f7c948; font-size: 40px; }
+    .rule-body.prose { max-width: none; margin: 0; padding: 16px 24px 12px; }
+    @media (max-width: 520px) { .rule-head { padding: 8px 12px 10px; } .rule-head img { width: 40px; height: 40px; } .rule-head h3 { font-size: 32px; } .rule-body.prose { padding: 12px 16px 8px; } }
   </style>
   <!-- The phone's store comes first: Android gets Google Play, an iPhone or an
        iPad the App Store, before the first paint. The "Get it free" links
@@ -83,20 +127,15 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a class="brand" href="/">
-        <span class="crown" aria-hidden="true"></span>
-        <span class="brand-text">Casino Floor <em>Live!</em></span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-jump" href="/games">Games</a>
-        <a class="nav-jump nav-more" href="/play-with-friends">Multiplayer</a>
-        <a class="nav-jump nav-more" href="/vision-pro">Vision Pro</a>
-        <a href="/support">Support</a>
-        <a class="nav-age" href="/age-rating">18+</a>
-        <a class="nav-get" href="https://apps.apple.com/app/id6794734494" rel="noopener" data-get>Get it free</a>
-      </div>
+  <header class="sitenav">
+    <a class="sn-brand" href="/" aria-label="Casino Floor Live! home"><span class="sn-crown" aria-hidden="true"></span><span class="sn-name">Casino Floor Live!</span></a>
+    <nav class="sn-links" aria-label="Site">
+      <a class="sn-games" href="/games" aria-current="page">Games</a>
+      <a class="sn-link" href="/play-with-friends">Multiplayer</a>
+      <a class="sn-link sn-as-is" href="/vision-pro">Vision Pro</a>
+      <a class="sn-link sn-wider" href="/support">Support</a>
+      <a class="sn-link sn-wider sn-age" href="/age-rating">18+</a>
+      <a class="sn-get" href="https://apps.apple.com/app/id6794734494" rel="noopener" data-get><span class="sn-long">Get it free</span><span class="sn-short">Download</span></a>
     </nav>
   </header>
 
@@ -116,22 +155,22 @@
 
     <section>
       <div class="wrap">
-        <div class="games">
-          <div class="game-chip"><span><img src="sprites/emblems/aceCard.webp" alt="" width="128" height="128" /></span><a href="#blackjack">Blackjack</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/heartSuit.webp" alt="" width="128" height="128" /></span><a href="#baccarat">Baccarat</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/dicePair.webp" alt="" width="128" height="128" /></span><a href="#craps">Craps</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/rouletteWheel.webp" alt="" width="128" height="128" /></span><a href="#roulette">Roulette</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/spadeSuit.webp" alt="" width="128" height="128" /></span><a href="#holdem">Texas Hold'em</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/diamondSuit.webp" alt="" width="128" height="128" /></span><a href="#ultimate">Ultimate Hold'em</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/joker.webp" alt="" width="128" height="128" /></span><a href="#video-poker">Video Poker</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/slotMachine.webp" alt="" width="128" height="128" /></span><a href="#slots">Slots</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/jackpotBurst.webp" alt="" width="128" height="128" /></span><a href="#dice">Dice</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/racehorse.webp" alt="" width="128" height="128" /></span><a href="#horses">Horse Racing</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/chipBurst.webp" alt="" width="128" height="128" /></span><a href="#plinko">Plinko</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/treasureChest.webp" alt="" width="128" height="128" /></span><a href="#coin-pusher">Coin Pushers</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/goldenCup.webp" alt="" width="128" height="128" /></span><a href="#shell-game">Shell Game</a></div>
-          <div class="game-chip"><span><img src="sprites/emblems/vaultDoor.webp" alt="" width="128" height="128" /></span><a href="#mines">Mines</a></div>
-        </div>
+        <nav class="gindex" aria-label="The games">
+          <a class="gtile" href="#blackjack"><img src="sprites/emblems/aceCard.webp" alt="" width="128" height="128" /><span>Blackjack</span></a>
+          <a class="gtile" href="#baccarat"><img src="sprites/emblems/heartSuit.webp" alt="" width="128" height="128" /><span>Baccarat</span></a>
+          <a class="gtile" href="#craps"><img src="sprites/emblems/dicePair.webp" alt="" width="128" height="128" /><span>Craps</span></a>
+          <a class="gtile" href="#roulette"><img src="sprites/emblems/rouletteWheel.webp" alt="" width="128" height="128" /><span>Roulette</span></a>
+          <a class="gtile" href="#holdem"><img src="sprites/emblems/spadeSuit.webp" alt="" width="128" height="128" /><span>Texas Hold'em</span></a>
+          <a class="gtile" href="#ultimate"><img src="sprites/emblems/diamondSuit.webp" alt="" width="128" height="128" /><span>Ultimate Hold'em</span></a>
+          <a class="gtile" href="#video-poker"><img src="sprites/emblems/joker.webp" alt="" width="128" height="128" /><span>Video Poker</span></a>
+          <a class="gtile" href="#slots"><img src="sprites/emblems/slotMachine.webp" alt="" width="128" height="128" /><span>Slots</span></a>
+          <a class="gtile" href="#dice"><img src="sprites/emblems/jackpotBurst.webp" alt="" width="128" height="128" /><span>Dice</span></a>
+          <a class="gtile" href="#horses"><img src="sprites/emblems/racehorse.webp" alt="" width="128" height="128" /><span>Horse Racing</span></a>
+          <a class="gtile" href="#plinko"><img src="sprites/emblems/chipBurst.webp" alt="" width="128" height="128" /><span>Plinko</span></a>
+          <a class="gtile" href="#coin-pusher"><img src="sprites/emblems/treasureChest.webp" alt="" width="128" height="128" /><span>Coin Pushers</span></a>
+          <a class="gtile" href="#shell-game"><img src="sprites/emblems/goldenCup.webp" alt="" width="128" height="128" /><span>Shell Game</span></a>
+          <a class="gtile" href="#mines"><img src="sprites/emblems/vaultDoor.webp" alt="" width="128" height="128" /><span>Mines</span></a>
+        </nav>
       </div>
     </section>
 
@@ -142,15 +181,15 @@
         <h2 class="section-title">See them up close</h2>
         <p class="section-sub">Straight from the game on iPad. Tap one to see it big.</p>
         <div class="ggallery" data-gallery>
-          <a href="screens/games/blackjack.webp?v=20261213" data-view data-caption="Blackjack"><img src="screens/games/blackjack-s.webp?v=20261213" alt="Blackjack: the dealer busts and the hand wins." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/roulette.webp?v=20261213" data-view data-caption="Roulette"><img src="screens/games/roulette-s.webp?v=20261213" alt="The roulette wheel landing on 16 red." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/craps.webp?v=20261213" data-view data-caption="Craps"><img src="screens/games/craps-s.webp?v=20261213" alt="The craps table with the point on five." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/slots.webp?v=20261213" data-view data-caption="Lucky 7s"><img src="screens/games/slots-s.webp?v=20261213" alt="The Lucky 7s slot machine paying a big win." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/cosmic.webp?v=20261213" data-view data-caption="Cosmic Cash"><img src="screens/games/cosmic-s.webp?v=20261213" alt="The Cosmic Cash slot machine in its tractor beam bonus." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/plinko.webp?v=20261213" data-view data-caption="Plinko"><img src="screens/games/plinko-s.webp?v=20261213" alt="Plinko balls dropping into the edge buckets." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/pusher.webp?v=20261213" data-view data-caption="Treasure Cove coin pusher"><img src="screens/games/pusher-s.webp?v=20261213" alt="The Treasure Cove coin pusher paying a $5,000 jackpot." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/pinball.webp?v=20261213" data-view data-caption="Pinball: Fourth & Goal"><img src="screens/games/pinball-s.webp?v=20261213" alt="The Fourth & Goal pinball machine, its red zone lit." width="400" height="534" loading="lazy" /></a>
-          <a href="screens/games/pool.webp?v=20261213" data-view data-caption="Pool"><img src="screens/games/pool-s.webp?v=20261213" alt="A game of pool won on the eight ball." width="400" height="534" loading="lazy" /></a>
+          <figure class="gshot"><figcaption>Blackjack</figcaption><a href="screens/games/blackjack.webp?v=20261213" data-view data-caption="Blackjack"><img src="screens/games/blackjack-s.webp?v=20261213" alt="Blackjack: the dealer busts and the hand wins." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Roulette</figcaption><a href="screens/games/roulette.webp?v=20261213" data-view data-caption="Roulette"><img src="screens/games/roulette-s.webp?v=20261213" alt="The roulette wheel landing on 16 red." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Craps</figcaption><a href="screens/games/craps.webp?v=20261213" data-view data-caption="Craps"><img src="screens/games/craps-s.webp?v=20261213" alt="The craps table with the point on five." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Lucky 7s</figcaption><a href="screens/games/slots.webp?v=20261213" data-view data-caption="Lucky 7s"><img src="screens/games/slots-s.webp?v=20261213" alt="The Lucky 7s slot machine paying a big win." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Cosmic Cash</figcaption><a href="screens/games/cosmic.webp?v=20261213" data-view data-caption="Cosmic Cash"><img src="screens/games/cosmic-s.webp?v=20261213" alt="The Cosmic Cash slot machine in its tractor beam bonus." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Plinko</figcaption><a href="screens/games/plinko.webp?v=20261213" data-view data-caption="Plinko"><img src="screens/games/plinko-s.webp?v=20261213" alt="Plinko balls dropping into the edge buckets." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Treasure Cove coin pusher</figcaption><a href="screens/games/pusher.webp?v=20261213" data-view data-caption="Treasure Cove coin pusher"><img src="screens/games/pusher-s.webp?v=20261213" alt="The Treasure Cove coin pusher paying a $5,000 jackpot." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Pinball: Fourth & Goal</figcaption><a href="screens/games/pinball.webp?v=20261213" data-view data-caption="Pinball: Fourth & Goal"><img src="screens/games/pinball-s.webp?v=20261213" alt="The Fourth & Goal pinball machine, its red zone lit." width="400" height="534" loading="lazy" /></a></figure>
+          <figure class="gshot"><figcaption>Pool</figcaption><a href="screens/games/pool.webp?v=20261213" data-view data-caption="Pool"><img src="screens/games/pool-s.webp?v=20261213" alt="A game of pool won on the eight ball." width="400" height="534" loading="lazy" /></a></figure>
         </div>
       </div>
     </section>
@@ -161,9 +200,11 @@
       <div class="wrap">
         <h2 class="section-title">The table games</h2>
         <p class="section-sub">Six seats each, so you and your friends can pile onto the same felt and play the same shoe, wheel or shooter.</p>
-        <div class="prose">
+        <div class="rules">
 
-          <h3 id="blackjack">Blackjack</h3>
+          <article class="rule" id="blackjack">
+            <header class="rule-head"><img src="sprites/emblems/aceCard.webp" alt="" width="128" height="128" loading="lazy" /><h3>Blackjack</h3></header>
+            <div class="rule-body prose">
           <p>Six-deck shoe, dealt for up to six players at a seat apiece. A natural pays <strong>3 to 2</strong>. The dealer <strong>stands on all 17s, soft 17 included</strong>, and the shoe reshuffles when it runs low rather than after every hand.</p>
           <ul>
             <li><strong>Double down</strong> on any opening two cards, including after a split.</li>
@@ -172,8 +213,12 @@
             <li>Push on a tie. Bust loses immediately, whatever the dealer does afterwards.</li>
             <li>Main-floor limits: <strong>$25 to $500</strong> a hand.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="baccarat">Baccarat</h3>
+          <article class="rule" id="baccarat">
+            <header class="rule-head"><img src="sprites/emblems/heartSuit.webp" alt="" width="128" height="128" loading="lazy" /><h3>Baccarat</h3></header>
+            <div class="rule-body prose">
           <p><strong>Punto banco</strong> from an <strong>eight-deck shoe</strong>, six seats at a shared table in front of the coin pushers, and a second table up on the VIP mezzanine. Bet <strong>PLAYER</strong>, <strong>BANKER</strong> or <strong>TIE</strong>, and one coup settles every bet on the layout. Once the cards are out nobody decides anything: the dealer draws by the book.</p>
           <ul>
             <li>Aces count one, tens and pictures nothing, and every other card its face. A hand is the last digit of its total, so it always reads 0 to 9.</li>
@@ -182,8 +227,12 @@
             <li><strong>TIE</strong> pays <strong>8 to 1</strong>. <strong>PLAYER PAIR</strong> and <strong>BANKER PAIR</strong> pay <strong>11 to 1</strong> when that hand's first two cards are the same rank.</li>
             <li>Main-floor limits: <strong>$10 to $500</strong> a coup, across the whole layout.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="craps">Craps</h3>
+          <article class="rule" id="craps">
+            <header class="rule-head"><img src="sprites/emblems/dicePair.webp" alt="" width="128" height="128" loading="lazy" /><h3>Craps</h3></header>
+            <div class="rule-body prose">
           <p>A full layout with a live shooter — the dice pass to the next player on a seven-out, exactly as they would at a real table. Everybody at the rail is betting on the same roll.</p>
           <ul>
             <li><strong>Pass and Don't Pass</strong> pay even money. On Don't Pass, <strong>12 is barred</strong> — the bet pushes rather than losing.</li>
@@ -196,8 +245,12 @@
             <li><strong>One-roll props</strong>: Any Seven 4 to 1, Any Craps 7 to 1, Aces and Boxcars 30 to 1, Ace-Deuce and Yo 15 to 1.</li>
             <li>Main-floor limits: <strong>$10 to $500</strong> per spot.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="roulette">Roulette</h3>
+          <article class="rule" id="roulette">
+            <header class="rule-head"><img src="sprites/emblems/rouletteWheel.webp" alt="" width="128" height="128" loading="lazy" /><h3>Roulette</h3></header>
+            <div class="rule-body prose">
           <p>An <strong>American double-zero wheel</strong> — 38 pockets, numbered 1 through 36 plus 0 and 00, in the real American pocket order. Green pockets lose every outside bet; there's no en prison or la partage.</p>
           <ul>
             <li><strong>Straight up</strong> 35 to 1 · <strong>Split</strong> 17 to 1 · <strong>Street</strong> 11 to 1 · <strong>Corner</strong> 8 to 1</li>
@@ -206,8 +259,12 @@
             <li><strong>Red, black, even, odd, 1–18, 19–36</strong> all pay even money</li>
             <li>Main-floor limits: <strong>$5 to $1,000</strong> across the whole board.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="holdem">Texas Hold'em</h3>
+          <article class="rule" id="holdem">
+            <header class="rule-head"><img src="sprites/emblems/spadeSuit.webp" alt="" width="128" height="128" loading="lazy" /><h3>Texas Hold'em</h3></header>
+            <div class="rule-body prose">
           <p>Player-against-player <strong>no-limit</strong> Hold'em, six seats, table stakes — you can shove your whole stack at any point and nobody can bet more than they have in front of them.</p>
           <ul>
             <li>Entry table: <strong>$5 / $10 blinds, $300 buy-in</strong> (30 big blinds).</li>
@@ -215,8 +272,12 @@
             <li>The VIP mezzanine table plays <strong>$25 / $50 with a $2,000 buy-in</strong>.</li>
             <li>Sit down and your buy-in leaves your bankroll; stand up and your stack goes back into it.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="ultimate">Ultimate Texas Hold'em</h3>
+          <article class="rule" id="ultimate">
+            <header class="rule-head"><img src="sprites/emblems/diamondSuit.webp" alt="" width="128" height="128" loading="lazy" /><h3>Ultimate Texas Hold'em</h3></header>
+            <div class="rule-body prose">
           <p>The house version, played against the dealer. Post an Ante and a matching Blind, then choose exactly once when to make your Play bet — the earlier you commit, the bigger it can be.</p>
           <ul>
             <li><strong>Play 4× or 3× your ante</strong> before the flop, <strong>2×</strong> after the flop, or <strong>1×</strong> at the river.</li>
@@ -228,6 +289,8 @@
             <li>A <strong>$1 Lucky button</strong> pays fixed amounts on your hole cards and the flop, up to $500 for a royal.</li>
             <li>Main-floor ante limits: <strong>$10 to $200</strong>.</li>
           </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -238,9 +301,11 @@
       <div class="wrap">
         <h2 class="section-title">The machines</h2>
         <p class="section-sub">Walk up to any cabinet on the floor and play. On Apple Vision Pro you can pull one out of the floor and stand at it full size.</p>
-        <div class="prose">
+        <div class="rules">
 
-          <h3 id="slots">Slots</h3>
+          <article class="rule" id="slots">
+            <header class="rule-head"><img src="sprites/emblems/slotMachine.webp" alt="" width="128" height="128" loading="lazy" /><h3>Slots</h3></header>
+            <div class="rule-body prose">
           <p>Eight themes on the floor — <strong>Lucky 7s</strong>, <strong>Dragon's Hoard</strong> and <strong>Neptune's Gold</strong> in the pit, and <strong>King's Ransom</strong>, <strong>Gold Rush</strong>, <strong>Grand Slam</strong>, <strong>Nitro Nights</strong> and <strong>Cosmic Cash</strong> in the West Hall's slot alley — all spinning one set of real weighted reels. Five reels, <strong>five rows</strong>, <strong>25 paylines</strong>, and 32 physical stops per reel rather than a random number dressed up as a spin.</p>
           <ul>
             <li><strong>Top line win: five wilds pays 1,000× the line bet.</strong> At the main floor's top chip that's $40,000.</li>
@@ -258,8 +323,12 @@
             <li><strong>Cosmic Cash</strong>, the Tractor Beam: start on 12×, then cash out or ride the beam up a rung at a time, through 15×, 20×, 30×, 50× and 100× to the 200× mothership. If it gives out on the way up, the round pays nothing.</li>
             <li>Bet $1 to $40 a line on the main floor, on up to 25 lines: $25 to $1,000 a spin.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="video-poker">Video Poker</h3>
+          <article class="rule" id="video-poker">
+            <header class="rule-head"><img src="sprites/emblems/joker.webp" alt="" width="128" height="128" loading="lazy" /><h3>Video Poker</h3></header>
+            <div class="rule-body prose">
           <p>Five games on every machine — <strong>Jacks or Better</strong>, <strong>Bonus Poker</strong>, <strong>Double Bonus</strong>, <strong>Double Double Bonus</strong> and <strong>Deuces Wild</strong> — each on a paytable real casinos run. Play up to <strong>five hands at once</strong>: one hand is dealt, the cards you hold carry into every hand, and each hand draws from its own deck.</p>
           <ul>
             <li>Every pay is for 1, so it includes your stake. Royal flush <strong>250 for 1</strong>, rising to <strong>800 for 1 with max bet riding</strong>: the top chip, $100 a hand on the main floor, however many hands you play.</li>
@@ -271,8 +340,12 @@
             <li>A hand that pays 1 for 1 returns your stake — jacks or better, two pair on Double Bonus and Double Double Bonus, trips on Deuces Wild. It keeps you alive; it isn't a win.</li>
             <li>Main-floor limits: <strong>$5 to $100</strong> a hand, up to <strong>$500</strong> a deal across five hands.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="plinko">Plinko</h3>
+          <article class="rule" id="plinko">
+            <header class="rule-head"><img src="sprites/emblems/chipBurst.webp" alt="" width="128" height="128" loading="lazy" /><h3>Plinko</h3></header>
+            <div class="rule-body prose">
           <p>Four machines, each with its own look and sound: <strong>Plinko</strong> in the pit, <strong>Candy Drop</strong> in the West Hall, <strong>Starfall</strong> in the high-limit salon and <strong>Disco Drop</strong> on the VIP mezzanine. All four pay the same. Drop up to <strong>ten balls at once</strong> down <strong>12 rows of pegs</strong> into 13 buckets. Every peg is a genuine coin flip, so the middle buckets are where most balls land — and they're the ones that pay least.</p>
           <ul>
             <li><strong>Safe</strong>: ×10 at the edges, then ×4, ×2, ×1.3, ×1 and ×0.8, down to ×0.5 in the middle.</li>
@@ -280,8 +353,12 @@
             <li><strong>Wild</strong>: <strong>×130 at the edges</strong>, then ×30, ×7, ×2.2, ×0.5 and ×0.2, and the centre bucket pays nothing at all.</li>
             <li>Bet $5 to $200 a ball on the main floor.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="coin-pusher">Coin Pushers</h3>
+          <article class="rule" id="coin-pusher">
+            <header class="rule-head"><img src="sprites/emblems/treasureChest.webp" alt="" width="128" height="128" loading="lazy" /><h3>Coin Pushers</h3></header>
+            <div class="rule-body prose">
           <p>Three machines stand back to back on an island by the bar — <strong>SWEET SHOP</strong>, <strong>BIG TOP</strong> and <strong>TREASURE COVE</strong> — each with a coin of its own: a <strong>$5 candy coin</strong>, a <strong>$10 token</strong> and a <strong>$25 doubloon</strong>. Buy coins with chips, aim the chute and drop them onto the shelf. Whatever the pusher shoves over the front edge is yours; whatever falls off the sides is the house's.</p>
           <ul>
             <li>Every coin over the edge pays what it cost. The shelf also carries <strong>bundles of chips</strong> worth 10, 20, 40 or 100 coins.</li>
@@ -289,8 +366,12 @@
             <li>Each machine's shelf stocks collectibles that fit its theme, among them <strong>a dozen keychains and two characters</strong>, a legendary and a rare, that it hands out and nothing else does. A prize sits on the shelf in plain view while you play for it, and a machine only stocks what you don't already own. The CHANCE reels never hand one out.</li>
             <li>No refunds: coins still in your cup when you walk away stay in the machine.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="shell-game">Lefty's Shell Game</h3>
+          <article class="rule" id="shell-game">
+            <header class="rule-head"><img src="sprites/emblems/goldenCup.webp" alt="" width="128" height="128" loading="lazy" /><h3>Lefty's Shell Game</h3></header>
+            <div class="rule-body prose">
           <p>Lefty pushes his cart around the whole casino, and he never stops. Catch him and his board has <strong>four games</strong>: pay for one, watch the prize go under the cup, follow it through his shuffle, then pick a cup. Find it and it's yours.</p>
           <ul>
             <li><strong>WARM-UP</strong> $200 · <strong>THE REAL DEAL</strong> $1,000 · <strong>HIGH STAKES</strong> $4,000 · <strong>LEFTY'S SPECIAL</strong> $10,000, played with a fourth cup.</li>
@@ -299,8 +380,12 @@
             <li>The chances, game by game: a keychain <strong>30, 25, 20 and 20 in 100</strong>; a character <strong>none, 15, 10 and 6 in 100</strong>, Lefty himself only in LEFTY'S SPECIAL; cash the rest. Only things you don't own yet are drawn, and a roll for a kind you've collected all of is cash.</li>
             <li>Miss and the prize stays under that cup, so another try is at the same prize. Find it and that game closes for a while: <strong>10, 20, 40 or 60 minutes</strong>.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="mines">Mines</h3>
+          <article class="rule" id="mines">
+            <header class="rule-head"><img src="sprites/emblems/vaultDoor.webp" alt="" width="128" height="128" loading="lazy" /><h3>Mines</h3></header>
+            <div class="rule-body prose">
           <p>Four machines, each a world of its own: <strong>Diamond Mine</strong> in the pit, <strong>Dino Dig</strong> in the West Hall, <strong>Midnight Heist</strong> in the high-limit salon and <strong>Tomb of Gold</strong> on the VIP mezzanine. All four play one game, a <strong>5×5 grid</strong> with <strong>10 or 15 mines</strong> hidden in it, dressed as bombs, T-rexes, alarms or cobras. Every find you turn over raises your multiplier, and you can <strong>cash out the moment you've found one</strong>.</p>
           <ul>
             <li>Every find raises the payout. On 10 mines the first pays 1.52× your bet and the fifth 16.1×; on 15, the first pays 2.27× and the fifth 192×.</li>
@@ -309,8 +394,12 @@
             <li>Payouts cap at <strong>2,500× your bet</strong>. The find that reaches it, the 11th on 10 mines or the 7th on 15, banks the board itself: <strong>MAX WIN</strong>.</li>
             <li>Bet $10 to $200 on the main floor.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="dice">Dice</h3>
+          <article class="rule" id="dice">
+            <header class="rule-head"><img src="sprites/emblems/jackpotBurst.webp" alt="" width="128" height="128" loading="lazy" /><h3>Dice</h3></header>
+            <div class="rule-body prose">
           <p><strong>Over/Under 7.</strong> Two dice, three spots on the layout, one shared throw settling the whole table at once.</p>
           <ul>
             <li><strong>Under 7</strong> (a total of 2 to 6) pays even money.</li>
@@ -318,8 +407,12 @@
             <li><strong>Over 7</strong> (a total of 8 to 12) pays even money.</li>
             <li>Main-floor limits: <strong>$10 to $500</strong>.</li>
           </ul>
+            </div>
+          </article>
 
-          <h3 id="horses">Horse Racing</h3>
+          <article class="rule" id="horses">
+            <header class="rule-head"><img src="sprites/emblems/racehorse.webp" alt="" width="128" height="128" loading="lazy" /><h3>Horse Racing</h3></header>
+            <div class="rule-body prose">
           <p>A <strong>six-horse field</strong> — Thunderbolt, Lucky Star, Midnight, Comet, Sir Gallop and Dark Horse. Every card deals out the same six prices, shuffled: there's always one 2 to 1 and always one 12 to 1, and the only question is which name is wearing them today.</p>
           <ul>
             <li><strong>Win</strong> pays the horse's posted odds, from 2 to 1 up to 12 to 1.</li>
@@ -328,6 +421,8 @@
             <li>A horse's real chance of winning is set from its price, so the long shot genuinely is one.</li>
             <li>Main-floor limits: <strong>$10 to $500</strong>.</li>
           </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>

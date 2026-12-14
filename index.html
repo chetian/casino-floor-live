@@ -34,8 +34,9 @@
   <!-- The app's own faces (SIL OFL, licences in fonts/). -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/Jersey10-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Jersey15-Regular.woff2" crossorigin />
-  <link rel="stylesheet" href="pixel.css?v=20261213c" />
+  <link rel="stylesheet" href="pixel.css?v=20261213d" />
   <link rel="stylesheet" href="lightbox.css?v=20261213" />
+  <link rel="stylesheet" href="nav.css?v=20261213" />
   <!-- The landing's first picture, in the screen's shape (film.js). -->
   <link rel="preload" as="image" type="image/avif" href="film/tall/ring/000.avif?v=20261212f" media="(orientation: portrait)" />
   <link rel="preload" as="image" type="image/avif" href="film/wide/ring/000.avif?v=20261212f" media="(orientation: landscape)" />
@@ -154,18 +155,15 @@
     <noscript><img src="film/wide/still/hero.webp" alt="" /></noscript>
   </div>
 
-  <header class="top">
-    <a class="brand" href="/">
-      <span class="crown" aria-hidden="true"></span>
-      <span class="brand-text">Casino Floor Live!</span>
-    </a>
-    <nav class="top-links" aria-label="Site">
-      <a href="/games">Games</a>
-      <a href="/play-with-friends">Multiplayer</a>
-      <a class="as-is" href="/vision-pro">Vision Pro</a>
-      <a href="/support">Support</a>
-      <a href="/age-rating">18+</a>
-      <a class="btn" href="https://apps.apple.com/app/id6794734494" rel="noopener" data-get>Get it free</a>
+  <header class="sitenav over-film">
+    <a class="sn-brand" href="/" aria-label="Casino Floor Live! home"><span class="sn-crown" aria-hidden="true"></span><span class="sn-name">Casino Floor Live!</span></a>
+    <nav class="sn-links" aria-label="Site">
+      <a class="sn-games" href="/games">Games</a>
+      <a class="sn-link" href="/play-with-friends">Multiplayer</a>
+      <a class="sn-link sn-as-is" href="/vision-pro">Vision Pro</a>
+      <a class="sn-link sn-wider" href="/support">Support</a>
+      <a class="sn-link sn-wider sn-age" href="/age-rating">18+</a>
+      <a class="sn-get" href="https://apps.apple.com/app/id6794734494" rel="noopener" data-get><span class="sn-long">Get it free</span><span class="sn-short">Download</span></a>
     </nav>
   </header>
 
