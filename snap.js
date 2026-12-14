@@ -1,6 +1,6 @@
-/* Casino Floor Live! — the home page, one stop at a time (an EXPERIMENT).
+/* Casino Floor Live! — the home page, one stop at a time.
 
-   On with ?snap=1 (it then stays on for the tab; ?snap=0 turns it off).
+   On for everyone (?snap=0 turns it off for the tab; ?snap=1 turns it back on).
    A flick of the wheel, a swipe or a key glides the page to the next stop and
    holds it there: the landing, each stop's card, then the top of the Vision Pro
    band, below which the page scrolls freely as it always did. The film behind
@@ -8,10 +8,12 @@
    as one camera move. Off under Reduce Motion. */
 (function () {
   'use strict';
-  var q = location.search;
-  if (/[?&]snap=0\b/.test(q)) { try { sessionStorage.removeItem('cfl-snap'); } catch (e) {} return; }
-  var on = /[?&]snap=1\b/.test(q);
-  try { if (on) sessionStorage.setItem('cfl-snap', '1'); else on = sessionStorage.getItem('cfl-snap') === '1'; } catch (e) {}
+  var q = location.search, on = true;         // on for everyone; ?snap=0 turns it off for the tab, ?snap=1 back on
+  try {
+    if (/[?&]snap=0\b/.test(q)) sessionStorage.setItem('cfl-snap', '0');
+    else if (/[?&]snap=1\b/.test(q)) sessionStorage.removeItem('cfl-snap');
+    on = sessionStorage.getItem('cfl-snap') !== '0';
+  } catch (e) {}
   if (!on) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
