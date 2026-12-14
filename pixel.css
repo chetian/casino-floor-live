@@ -37,6 +37,9 @@
   --px-notch: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
   /* A hard outline for type that stands on the picture. */
   --px-ink-edge: 4px 0 0 var(--px-void), -4px 0 0 var(--px-void), 0 4px 0 var(--px-void), 0 -4px 0 var(--px-void), 4px 4px 0 var(--px-void), -4px 4px 0 var(--px-void), 4px -4px 0 var(--px-void), -4px -4px 0 var(--px-void);
+  /* The same 4px edge filled in at 2px: body type's strokes are thinner than 4px, so the
+     plain edge left holes and notches round them. */
+  --px-ink-edge-fine: 2px 0px 0 var(--px-void), -2px 0px 0 var(--px-void), 0px 2px 0 var(--px-void), 0px -2px 0 var(--px-void), 2px 2px 0 var(--px-void), -2px 2px 0 var(--px-void), 2px -2px 0 var(--px-void), -2px -2px 0 var(--px-void), 4px 0px 0 var(--px-void), -4px 0px 0 var(--px-void), 0px 4px 0 var(--px-void), 0px -4px 0 var(--px-void), 4px 4px 0 var(--px-void), -4px 4px 0 var(--px-void), 4px -4px 0 var(--px-void), -4px -4px 0 var(--px-void), 2px 4px 0 var(--px-void), -2px 4px 0 var(--px-void), 2px -4px 0 var(--px-void), -2px -4px 0 var(--px-void), 4px 2px 0 var(--px-void), -4px 2px 0 var(--px-void), 4px -2px 0 var(--px-void), -4px -2px 0 var(--px-void);
   --stage: 100vh;
 }
 @supports (height: 100lvh) { :root { --stage: 100lvh; } }
@@ -214,9 +217,9 @@ p { margin: 0 0 12px; }
   max-width: 21em;
   margin: 0;
   font: 700 20px/1.25 var(--px-body);
-  text-shadow: var(--px-ink-edge);
+  text-shadow: var(--px-ink-edge-fine);
 }
-.hero-fine { margin: 0; color: var(--px-haze); font: 400 16px/1.2 var(--px-body); text-shadow: var(--px-ink-edge); }
+.hero-fine { margin: 0; color: var(--px-haze); font: 400 16px/1.2 var(--px-body); text-shadow: var(--px-ink-edge-fine); }
 .stores { --badge: 52px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; }
 .store { display: block; flex: none; line-height: 0; }
 .store img { display: block; width: auto; height: var(--badge); }

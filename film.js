@@ -354,6 +354,15 @@
         }
       }
     }
+    // `into` becomes `from` blended over `into` by `t` (0..1).
+    function crossfade(from, into, t) {
+      var u = 1 - t;
+      for (var i = 0, n = into.length; i < n; i += 4) {
+        into[i] = from[i] * u + into[i] * t;
+        into[i + 1] = from[i + 1] * u + into[i + 1] * t;
+        into[i + 2] = from[i + 2] * u + into[i + 2] * t;
+      }
+    }
     function posterise(d) {
       var i = 0;
       for (var y = 0; y < H; y++) {
@@ -392,7 +401,7 @@
       var level = 1;
       if (fade) {
         level = Math.min(1, (now - fade.t0) / fade.dur);
-        level = Math.ceil(level * 16) / 16;
+        level = Math.ceil(level * 60) / 60;
         key += '~' + level;
       }
       if (!key || key === lastKey) { if (fade && level >= 1) fade = null; return; }
@@ -406,14 +415,14 @@
         data = wctx.getImageData(0, 0, W, H); data.data.set(clean);
       }
       if (fade) {
-        if (level < 1) {
-          // Out of what was held, into what is wanted.
-          var want = data.data, mixed = new Uint8ClampedArray(held);
-          blend(mixed, want, level);
-          want.set(mixed);
-        } else fade = null;
-      } else clean.set(data.data);
-      if (!fade) clean.set(data.data);
+        // Out of what was held, into what is wanted: a true cross-fade, eased at both
+        // ends, made before the posterise so the dither moves through the colours.
+        if (level < 1) crossfade(held, data.data, level * level * (3 - 2 * level));
+        else fade = null;
+      }
+      // What is on the glass now (before the posterise), so a fade that starts
+      // in the middle of another leaves from where that one had got to.
+      clean.set(data.data);
       posterise(data.data);
       wctx.putImageData(data, 0, 0);
       out.imageSmoothingEnabled = false;
@@ -479,9 +488,9 @@
       if (!onHero) {
         var to = want === HERO ? 0 : want;
         if (stills) {
-          if (Math.round(to) !== Math.round(cur)) { dissolve(0.45); cur = to; }
+          if (Math.round(to) !== Math.round(cur)) { dissolve(0.7); cur = to; }
         } else if (Math.abs(to - cur) > LEAP) {
-          dissolve(0.45); cur = to; pump();
+          dissolve(0.7); cur = to; pump();
         } else {
           cur += (to - cur) * (1 - Math.exp(-dt / GLIDE));
           if (Math.abs(to - cur) < 0.02) cur = to;
@@ -503,14 +512,14 @@
             r.seen = r.shown;
             play(r);
           } else if (fresh(r) && !r.el.seeking && r.el.currentTime > S.loops[r.name].start + 0.05) {
-            dissolve(0.5);
+            dissolve(0.9);
             showing = r;
           }
         }
       } else {
         rested = 0;
         if (showing) {
-          dissolve(0.25);
+          dissolve(0.5);
           showing.el.pause(); showing.playing = false; showing = null; lastKey = '';
         }
         for (var name in loops) if (loops[name].playing) { loops[name].el.pause(); loops[name].playing = false; }
