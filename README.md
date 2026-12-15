@@ -6,7 +6,14 @@ Served via GitHub Pages as a plain static site.
 
 ## Pages
 - `index.html` — landing page
-- `games.html` — every game with its real rules and paytable
+- `games.html` — the games hub: a tile per game and a card per game linking to its page
+- `games/<slug>.html` — a page per game (served at `/games/<slug>`): its rules and
+  payouts, where it stands in the tower, playing it with friends, an FAQ
+  (FAQPage JSON-LD written from the same text) and more games. **Generated**: edit
+  `tools/game_data.py` (every number checked against the v2.0 code, 2026-12-15)
+  and run `python3 tools/game-pages.py`, which rewrites the pages, the hub's tile
+  wall and cards (between the `game-tiles` / `game-rules` markers) and the
+  `/games/` entries in `sitemap.xml`. The pages share `games.css` with the hub
 - `play-with-friends.html` — the multiplayer landing page
 - `vision-pro.html` — the Apple Vision Pro landing page
 - `privacy.html` — Privacy Policy (App Store privacy URL)
@@ -34,7 +41,8 @@ Served via GitHub Pages as a plain static site.
 - `tools/` — the scripts that rebuild the cast wall, the TV and the game clips
 
 Add a page and it needs three things or it may as well not exist: an entry in
-`sitemap.xml`, a link in the footer of every other page, and the same head
+`sitemap.xml`, a link in the footer of every other page (a game page is linked
+from the games hub instead, which every footer links), and the same head
 block (title / description / canonical / robots / OG / Twitter / breadcrumb
 JSON-LD) the others carry. A page with a "Get it free" also carries the
 head script that sends Android to Google Play (below).

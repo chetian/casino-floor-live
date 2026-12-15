@@ -1,0 +1,61 @@
+/* The games hub (games.html) and the page per game (games/*.html). */
+
+/* The index: a tile per game, its emblem over its name. */
+.gindex { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1100px; margin: 0 auto; }
+.gindex > .gtile { flex: 0 0 140px; }
+.gtile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 120px; padding: 14px 8px 12px;
+  color: #fff7e4; font: 400 24px/1 var(--px-label); text-transform: uppercase; text-align: center; text-decoration: none;
+  background: var(--px-ink); border: 4px solid var(--px-void); box-shadow: inset 0 0 0 4px var(--px-dusk); clip-path: var(--px-notch);
+}
+.gtile img { width: 56px; height: 56px; image-rendering: pixelated; }
+.gtile:hover { color: #f7c948; text-decoration: none; box-shadow: inset 0 0 0 4px #f7c948; }
+.gtile:hover img { transform: translateY(-4px); }
+@media (max-width: 520px) { .gindex { gap: 8px; } .gindex > .gtile { flex-basis: calc(50% - 4px); } .gtile { min-height: 104px; font-size: 22px; } .gtile img { width: 48px; height: 48px; } }
+
+/* The gallery: every shot in a cabinet frame with its name on a sign above it. */
+.ggallery { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .ggallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.gshot {
+  display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 8px;
+  background: var(--px-ink); border: 4px solid var(--px-void); box-shadow: inset 0 0 0 4px var(--px-dusk); clip-path: var(--px-notch);
+}
+.gshot figcaption {
+  margin: 0 0 8px; padding: 6px 8px 8px;
+  color: #f7c948; font: 400 27px/1 var(--px-label); text-transform: uppercase; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--px-night); box-shadow: inset 0 -4px 0 var(--px-void);
+}
+.gshot a { display: block; line-height: 0; border: 4px solid var(--px-void); }
+.gshot img { display: block; width: 100%; height: auto; }
+.gshot:hover { box-shadow: inset 0 0 0 4px #f7c948; }
+@media (max-width: 520px) { .ggallery { gap: 8px; } .gshot { padding: 4px; } .gshot figcaption { font-size: 20px; padding: 4px 4px 6px; margin-bottom: 4px; } }
+
+/* The rules: a card per game, its emblem on the sign. */
+.rules { display: grid; gap: 20px; max-width: 860px; margin: 0 auto; }
+.rule {
+  scroll-margin-top: 84px;
+  background: var(--px-ink); border: 4px solid var(--px-void); box-shadow: inset 0 0 0 4px var(--px-dusk); clip-path: var(--px-notch);
+}
+.rule-head {
+  display: flex; align-items: center; gap: 12px;
+  margin: 4px 4px 0; padding: 10px 16px 12px;
+  background: var(--px-night); box-shadow: inset 0 -4px 0 var(--px-void);
+}
+.rule-head img { width: 48px; height: 48px; flex: none; image-rendering: pixelated; }
+.rule-head h2, .rule-head h3 { margin: 0; padding: 0; border: 0; color: #f7c948; font-size: 40px; }
+.rule-body.prose { max-width: none; margin: 0; padding: 16px 24px 12px; }
+@media (max-width: 520px) { .rule-head { padding: 8px 12px 10px; } .rule-head img { width: 40px; height: 40px; } .rule-head h2, .rule-head h3 { font-size: 32px; } .rule-body.prose { padding: 12px 16px 8px; } }
+/* A game page: its one picture, centred, phone-shaped. */
+.gshot-one { max-width: 400px; margin: 0 auto; }
+
+/* The hub's card: a summary, then the way to the game's own page. */
+.rule-more { margin-top: 4px; font-weight: 600; }
+
+/* The eyebrow on a game page goes back to the hub. */
+a.eyebrow { text-decoration: none; }
+a.eyebrow:hover { text-decoration: underline; }
+
+/* The game you are on, in the wall. */
+.gtile[aria-current="page"] { box-shadow: inset 0 0 0 4px #f7c948; }
