@@ -14,6 +14,15 @@ Served via GitHub Pages as a plain static site.
   and run `python3 tools/game-pages.py`, which rewrites the pages, the hub's tile
   wall and cards (between the `game-tiles` / `game-rules` markers) and the
   `/games/` entries in `sitemap.xml`. The pages share `games.css` with the hub
+  Every page opens on a picture of its game (`screens/games/`, the generator
+  refuses a page without one). Nine came from the 12-13 gallery; the other twelve
+  were shot 2026-12-15 on the promo rig's iPad camera with
+  `scripts/promo-video/stills.py - <from> <to> --every 1 --device ipad --name site-<x>
+  CFL_HYPERPIXEL_RUN=solo CFL_HYPERPIXEL_FLOOR=<grand|poker> CFL_HYPERPIXEL_PLAY=<station>
+  CFL_HYPERPIXEL_CABINET_DO=…` (CasinoBros; the stations are in TowerCatalogueData).
+  Poker tables need `2:join,4:policy-brain`; the Sit & Go is
+  `CFL_HYPERPIXEL_TOURNEY=lobby@3,start@5,table@20 CFL_DEBUG_TOURNEY_COUNTDOWN=12`.
+  A frame becomes `<x>.webp` (1032×1376, `cwebp -q 82`) and `<x>-s.webp` (400×534).
 - `play-with-friends.html` — the multiplayer landing page
 - `vision-pro.html` — the Apple Vision Pro landing page
 - `privacy.html` — Privacy Policy (App Store privacy URL)

@@ -133,8 +133,7 @@ def ld_json(g):
             ],
         },
     ]
-    if g.get('shot'):
-        graph[1]['primaryImageOfPage'] = SITE + '/' + g['shot']['full']
+    graph[1]['primaryImageOfPage'] = SITE + '/' + g['shot']['full']
     body = json.dumps({'@context': 'https://schema.org', '@graph': graph}, indent=2, ensure_ascii=False)
     return '\n'.join('  ' + line for line in body.splitlines())
 
@@ -166,16 +165,12 @@ def page(g):
     og_alt = g.get('og_alt', "Casino Floor Live!: a casino at the top of a tower at night, a golden crown turning over it, the HIGH ROLLER airship moored beside it and the city all round.")
     badges = '\n'.join('          <span class="badge"><strong>%s</strong> %s</span>' % b for b in g['badges'])
     lede = '\n'.join('        <p class="lede">%s</p>' % p for p in g['lede'])
-    shot = ''
-    if g.get('shot'):
-        s = g['shot']
-        shot = ('''
-    <section>
-      <div class="wrap">
-        <figure class="gshot gshot-one" data-gallery><figcaption>%s</figcaption><a href="/%s" data-view data-caption="%s"><img src="/%s" alt="%s" width="400" height="534" /></a></figure>
-      </div>
-    </section>
-''' % (html.escape(s.get('caption', g['tile'])), s['full'], attr(s.get('caption', g['tile'])), s['small'], attr(s['alt'])))
+    sh = g['shot']
+    cap = sh.get('caption', g['tile'])
+    shot = ('<figure class="gshot ghero-shot" data-gallery><figcaption>%s</figcaption>'
+            '<a href="/%s" data-view data-caption="%s"><img src="/%s" srcset="/%s 400w, /%s 1032w" '
+            'sizes="(min-width: 900px) 420px, (min-width: 520px) 400px, 86vw" alt="%s" width="400" height="534" fetchpriority="high" /></a></figure>'
+            % (html.escape(cap), sh['full'], attr(cap), sh['small'], sh['small'], sh['full'], attr(sh['alt'])))
     friends = '\n'.join('          <p>%s</p>' % p for p in g['friends'])
     faq = '\n'.join('          <h3>%s</h3>\n          <p>%s</p>' % (q, a) for q, a in faq_for(g))
     related = '\n'.join('          ' + tile(BY_SLUG[s]) for s in g['related'])
@@ -223,7 +218,7 @@ def page(g):
 {nav}
 
   <main>
-    <div class="wrap">
+    <div class="wrap ghero">
       <div class="page-head">
         <a class="eyebrow center" href="/games">The games</a>
         <h1>{h1}</h1>
@@ -232,8 +227,8 @@ def page(g):
 {badges}
         </div>
       </div>
+      {shot}
     </div>
-{shot}
     <hr class="divider" />
 
     <section>
@@ -357,9 +352,9 @@ def main():
         assert len(g['title']) <= 65, ('title too long', g['slug'], len(g['title']))
         assert len(g['description']) <= 160, ('description too long', g['slug'], len(g['description']))
         assert os.path.exists(os.path.join(ROOT, 'sprites/emblems', g['emblem'] + '.webp')), g['emblem']
-        if g.get('shot'):
-            for k in ('full', 'small'):
-                assert os.path.exists(os.path.join(ROOT, g['shot'][k].split('?')[0])), g['shot'][k]
+        assert g.get('shot'), ('every game page shows its game', g['slug'])
+        for k in ('full', 'small'):
+            assert os.path.exists(os.path.join(ROOT, g['shot'][k].split('?')[0])), g['shot'][k]
         open(os.path.join(ROOT, 'games', g['slug'] + '.html'), 'w').write(page(g))
     hub = os.path.join(ROOT, 'games.html')
     s = open(hub).read()

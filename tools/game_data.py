@@ -639,6 +639,30 @@ game(
     cta='Rack ’em',
 )
 
+# The pictures shot for the game pages on 2026-12-15 (the iPad camera, the rig's
+# stills.py; see the README), for the games the gallery had none of.
+NEW_SHOTS = {
+    'baccarat': ('baccarat', "Baccarat in Casino Floor Live!: the player's natural 8 against the banker's 6."),
+    'mines': ('mines', 'The Diamond Mine machine in Casino Floor Live!: six gems found at ×32.2, $321 to cash out.'),
+    'dice': ('dice', 'Over/Under 7 dice in Casino Floor Live!: a 10 rolls and OVER 7 wins.'),
+    'horse-racing': ('horses', 'Horse racing in Casino Floor Live!: the field coming down the stretch.'),
+    'ultimate-texas-holdem': ('ultimate', "Ultimate Texas Hold'em in Casino Floor Live!: a pair of aces on the river."),
+    'texas-holdem': ('holdem', "No-limit Texas Hold'em in Casino Floor Live!: the nine-handed table, eight and six in the hole."),
+    'poker-tournaments': ('tournament', 'A Sit & Go in Casino Floor Live!: nine at the final table, level one, king and eight of diamonds dealt.'),
+    'video-poker': ('video-poker', 'Video poker in Casino Floor Live!: five hands of Jacks or Better, two pair paying $20.'),
+    'shell-game': ('shell', "Lefty's shell game in Casino Floor Live!: the prize found under the cup, +$2,000."),
+    'pai-gow-poker': ('pai-gow', 'Pai gow poker in Casino Floor Live!: a pair of tens set high and king-nine low.'),
+    'three-card-poker': ('three-card', "Three card poker in Casino Floor Live!: ace high beats the dealer's king high."),
+    'let-it-ride': ('let-it-ride', 'Let It Ride in Casino Floor Live!: ace, king, three and the second bet to decide.'),
+}
+for g in GAMES:
+    if g['slug'] in NEW_SHOTS:
+        assert 'shot' not in g, g['slug']
+        f, alt = NEW_SHOTS[g['slug']]
+        g['shot'] = {'full': 'screens/games/%s.webp?v=20261215' % f, 'small': 'screens/games/%s-s.webp?v=20261215' % f, 'alt': alt}
+    if g['slug'] == 'poker-tournaments':
+        g['shot']['caption'] = 'Sit & Go'
+
 # The order of the hub's tile wall: most played first, as the 2.0 store copy does.
 ORDER = ['blackjack', 'slots', 'texas-holdem', 'poker-tournaments', 'roulette', 'craps', 'baccarat',
          'ultimate-texas-holdem', 'video-poker', 'pai-gow-poker', 'three-card-poker', 'let-it-ride',
