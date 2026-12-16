@@ -25,6 +25,22 @@ Served via GitHub Pages as a plain static site.
   A frame becomes `<x>.webp` (1032×1376, `cwebp -q 82`) and `<x>-s.webp` (400×534).
 - `play-with-friends.html` — the multiplayer landing page
 - `vision-pro.html` — the Apple Vision Pro landing page
+- `press.html` — the press kit (served at `/press`; not in the nav, but in the
+  sitemap; the App Store featuring nomination links to it). What makes
+  the game different, the Vision Pro film and pictures, cross-play, the iPhone
+  and iPad store sets, the fact sheet and the files. Everything it shows is in
+  `press/`: full-size JPGs with a `thumb/` of WebPs beside each set (the grid
+  shows the thumb, the viewer and its download link the full file).
+  - `press/vision/01`–`09` are the App Store frames. `10`–`24` and
+    `headset-reel.mp4` (2026-12-16) are from Dan's own headset: the reel is his
+    90-second recording of 12-11 (`IMG_0181.MP4`, re-encoded to 1280 × 720 H.264
+    with the sound taken off), `11`–`14` and `17`–`24` are frames of it (the
+    sharpest within a second of each moment), and `10`, `15`, `16` are his
+    1920 × 1080 captures. Nothing here is upscaled or retouched.
+  - `press/ipad/` is the App Store's iPad set (2064 × 2752).
+  - `press/crossplay/` is one room at one moment on three devices. These are
+    **simulator** captures (the page says so), shot with a copy of the game
+    repo's `scripts/vision-pixel/crossplay.sh`.
 - `privacy.html` — Privacy Policy (App Store privacy URL)
 - `support.html` — Support / FAQ (App Store support URL). Its FAQPage JSON-LD must match the visible h3/p pairs word for word; edit both or neither.
 - `terms.html` — Terms of Use / EULA

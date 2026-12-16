@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Press Kit | Casino Floor Live!</title>
-  <meta name="description" content="Press kit for Casino Floor Live! 2.0: fact sheet, key art, screenshots for iPhone and Apple Vision Pro, and the app icon." />
+  <meta name="description" content="Press kit for Casino Floor Live! 2.0: what makes it different, a film and 24 pictures captured on Apple Vision Pro, cross-play, iPhone and iPad screenshots, key art, the fact sheet and the app icon." />
   <link rel="canonical" href="https://casinofloor.live/press" />
   <meta name="theme-color" content="#0a0612" />
   <meta name="apple-itunes-app" content="app-id=6794734494" />
@@ -22,18 +22,55 @@
   <link rel="stylesheet" href="lightbox.css?v=20261213" />
   <link rel="stylesheet" href="nav.css?v=20261213" />
   <style>
-    .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; margin: 0 auto; max-width: 760px; }
+    .page-head .lede { max-width: 760px; }
+    .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 26px auto 0; padding: 0; list-style: none; font-family: var(--px-label); font-size: 20px; }
+    .jump a { color: var(--gold); text-decoration: none; }
+    .jump a:hover { text-decoration: underline; }
+    section[id] { scroll-margin-top: 84px; }
+    .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; margin: 0 auto; max-width: 820px; }
     .facts dt { color: var(--cream-dim); }
     .facts dd { margin: 0; }
-    .key-art img { width: 100%; height: auto; border-radius: 18px; display: block; }
-    .key-art figcaption, .shots figcaption { color: var(--cream-dim); font-size: 0.9rem; margin-top: 8px; }
-    .shots { display: grid; gap: 18px; }
-    .shots.tall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-    .shots.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-    .shots a { display: block; }
-    .shots img { width: 100%; height: auto; border-radius: 12px; display: block; }
+    .key-art img { width: 100%; height: auto; display: block; }
+    .key-art figcaption, .shot-note { color: var(--cream-dim); font-size: 0.95rem; margin-top: 10px; }
+    .shot-note { text-align: center; max-width: 760px; margin-left: auto; margin-right: auto; }
+    .shots { display: grid; gap: 14px; }
+    .shots.tall { grid-template-columns: repeat(5, 1fr); }
+    .shots.wide { grid-template-columns: repeat(3, 1fr); }
+    .shots.four, .shots.lead { grid-template-columns: repeat(4, 1fr); }
+    .shots.lead a:first-child { grid-column: span 2; grid-row: span 2; }
+    .shots.lead a:first-child img { height: 100%; object-fit: cover; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 820px) {
+      .shots.tall { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .shots.wide, .shots.four, .shots.lead { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid.three { grid-template-columns: 1fr; }
+    }
+    .shots a, .kit-fig a { display: block; background: var(--px-ink); }
+    .shots img, .kit-fig img { width: 100%; height: auto; display: block; }
+    .shots a:hover img, .kit-fig a:hover img { outline: 4px solid var(--gold-400, #f7c948); outline-offset: -4px; }
+    .set { margin-top: 54px; }
+    .set > h3 { font-family: var(--px-display); font-size: 40px; line-height: 1; margin: 0 0 6px; font-weight: 400; }
+    .set > p { color: var(--cream-dim); margin: 0 0 18px; max-width: 760px; }
+    .reel { margin: 0 auto; max-width: 1080px; }
+    .reel video { width: 100%; height: auto; display: block; background: #000; aspect-ratio: 16 / 9; }
+    .reel figcaption { color: var(--cream-dim); margin-top: 10px; text-align: center; }
+    .glass { max-width: 860px; margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .glass li { padding-left: 26px; position: relative; color: var(--cream-dim); }
+    .glass li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; background: var(--gold); }
+    .glass strong { color: var(--cream, #fff); font-weight: 600; }
+    .kit-cross { display: grid; gap: 18px; align-items: start; grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.75fr) minmax(0, 1.778fr); }
+    .kit-fig { margin: 0; }
+    .kit-table { grid-column: 1 / -1; width: 62%; margin: 10px auto 0; }
+    .kit-fig figcaption { color: var(--cream-dim); margin-top: 8px; font-size: 0.95rem; }
+    .kit-fig figcaption strong { display: block; color: var(--gold); font-family: var(--px-label); font-size: 22px; font-weight: 400; }
+    @media (max-width: 820px) {
+      .kit-cross { grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.75fr); }
+      .kit-headset, .kit-table { grid-column: 1 / -1; width: auto; margin: 0; }
+    }
     .press-icon { display: flex; align-items: center; gap: 22px; justify-content: center; flex-wrap: wrap; }
     .press-icon img { width: 128px; height: 128px; border-radius: 28px; }
+    .files { max-width: 820px; margin: 0 auto 34px; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .files span { color: var(--cream-dim); }
   </style>
   <!-- The phone's store comes first: Android gets Google Play, an iPhone or an
        iPad the App Store, before the first paint. The "Get it free" links
@@ -70,7 +107,22 @@
       <div class="page-head">
         <span class="eyebrow center">Press kit</span>
         <h1>Casino Floor Live!&nbsp;2.0</h1>
-        <p class="lede">A whole casino at the top of a tower, built as a lit 3D pixel world. Walk the floors with up to ten friends, sit at any table, and play live together on iPhone, iPad, Android and Apple&nbsp;Vision&nbsp;Pro. Every chip is play money.</p>
+        <p class="lede">A whole casino at the top of a tower, built as a lit 3D pixel world on an engine we wrote ourselves. Walk it with up to ten friends, sit at any of 35 games and play live together on iPhone, iPad, Android and Apple&nbsp;Vision&nbsp;Pro, where it stands on your table or all around you. Every chip is play money.</p>
+        <div class="badges">
+          <span class="badge"><strong>35</strong> games</span>
+          <span class="badge"><strong>10</strong> players a room</span>
+          <span class="badge"><strong>Cross-play</strong> on every device</span>
+          <span class="badge"><strong>4 ways</strong> to play on Vision Pro</span>
+          <span class="badge"><strong>No ads</strong></span>
+        </div>
+        <ul class="jump">
+          <li><a href="#vision-pro">Apple Vision Pro</a></li>
+          <li><a href="#cross-play">Cross-play</a></li>
+          <li><a href="#iphone">iPhone</a></li>
+          <li><a href="#ipad">iPad</a></li>
+          <li><a href="#facts">Fact sheet</a></li>
+          <li><a href="#files">Files</a></li>
+        </ul>
       </div>
     </div>
 
@@ -78,79 +130,254 @@
       <div class="wrap">
         <figure class="key-art">
           <a href="press/key-art-3840x1646.jpg" data-view data-download="press/key-art-3840x1646.jpg" data-caption="Key art, 3840 × 1646"><img src="press/key-art-3840x1646.jpg" alt="The Grand Floor of Casino Floor Live! from above under party lights: slot banks, the roulette, craps and hold'em tables, the Gift Shop, the Cage and the diner, with four friends' name tags on the floor." width="3840" height="1646" fetchpriority="high" /></a>
-          <figcaption>Key art, 3840 × 1646. <a href="press/key-art-3840x2560.jpg">A 3840 × 2560 crop is here too.</a> Both are real captures from the game.</figcaption>
+          <figcaption>Key art, 3840 × 1646, a real capture from the game. <a href="press/key-art-3840x2560.jpg">A 3840 × 2560 crop is here too.</a></figcaption>
         </figure>
       </div>
     </section>
 
     <hr class="divider" />
 
-    <section>
+    <section id="why">
+      <div class="wrap">
+        <h2 class="section-title">What makes it different</h2>
+        <p class="section-sub">Most casino apps are a list of minigames with a chip store attached. This one is a place you go with your friends.</p>
+        <div class="grid three">
+          <div class="card">
+            <h3>A place, not a menu</h3>
+            <p>35 games stand on four floors you walk across. You pass friends on the carpet, hear a table before you reach it, and sit down wherever there is an open seat.</p>
+          </div>
+          <div class="card">
+            <h3>Made for Vision Pro</h3>
+            <p>Not an iPad app in a window. The tower stands on your table as a lit model, any game lifts out of it to stand life size in your room, and you can step onto the carpet in full immersion.</p>
+          </div>
+          <div class="card">
+            <h3>Played with your hands</h3>
+            <p>Pinball flippers under your own hands, the menu in your open palm, a camera you carry round the floor, and a steering wheel you grip to fly a car over the city. No controllers.</p>
+          </div>
+          <div class="card">
+            <h3>One room, every device</h3>
+            <p>A friend on an iPhone, one on an Android phone and one wearing a Vision Pro stand on the same floor at the same moment, and sit down at the same table.</p>
+          </div>
+          <div class="card">
+            <h3>Fair by design</h3>
+            <p>No ads. Chips are never for sale, and nothing for sale is a random draw. Every game plays by real rules and real payouts, for play money only.</p>
+          </div>
+          <div class="card">
+            <h3>An engine of our own</h3>
+            <p>A small independent studio wrote the renderer, the games and the multiplayer. The same Metal renderer draws an iPhone's screen and both eyes of a Vision Pro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="vision-pro">
+      <div class="wrap">
+        <span class="eyebrow center">Apple Vision Pro</span>
+        <h2 class="section-title">One casino, at four sizes</h2>
+        <p class="section-sub">On a TV set in your room, as a model on your table, a game pulled out life size, or all around you. The film and every picture in this section were captured on Apple Vision Pro.</p>
+
+        <figure class="reel">
+          <video controls muted playsinline preload="none" poster="press/vision/headset-reel-poster.jpg?v=20261216" width="1280" height="720">
+            <source src="press/vision/headset-reel.mp4?v=20261216" type="video/mp4" />
+          </video>
+          <figcaption>One unbroken take, 90 seconds, recorded on Apple Vision Pro: the window, the model on the table, the camera and its darkroom, a walk across the floor at life size, then Lady Luck up past the High Roller. No sound. <a href="press/vision/headset-reel.mp4" download>Download the film (MP4, 22 MB)</a></figcaption>
+        </figure>
+
+        <div class="set">
+          <h3>Tabletop</h3>
+          <p>Where the app opens. A whole floor of the tower stands in your room as a lit model, cut out of its city, with its own weather falling over it. Pinch and drag to walk; two hands move it, turn it and pull it bigger.</p>
+        <div class="shots wide four" data-gallery>
+          <a href="press/vision/01-tabletop.jpg" data-view data-download="press/vision/01-tabletop.jpg" data-caption="Tabletop: the store frame"><img src="press/vision/thumb/01-tabletop.webp?v=20261216" alt="The casino as a lit model in a living room under the headline: a whole casino on your table." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/10-model-wide.jpg" data-view data-download="press/vision/10-model-wide.jpg" data-caption="The Grand Floor as a model in the room, from the tree to the Starlight Wheel"><img src="press/vision/thumb/10-model-wide.webp?v=20261216" alt="The Grand Floor as a model standing in a room: the Christmas tree, the Cage, the diner, the Rec Room&#x27;s pool tables and the Starlight Wheel, with the city&#x27;s towers behind." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/11-tower.jpg" data-view data-download="press/vision/11-tower.jpg" data-caption="The floor stands on its tower. A first-visit coach teaches each hand control"><img src="press/vision/thumb/11-tower.webp?v=20261216" alt="The whole floor standing on the top of its tower in a dark room, with a board over it that reads OPEN YOUR PALM." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/12-model-close.jpg" data-view data-download="press/vision/12-model-close.jpg" data-caption="Lean in and the model holds up: every sign lit, every guest walking, your own marker in the crowd"><img src="press/vision/thumb/12-model-close.webp?v=20261216" alt="Leaning in over the model: the Gift Shop, the Christmas tree, the diner and the Cage, with a YOU marker in the crowd." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/05-palm.jpg" data-view data-download="press/vision/05-palm.jpg" data-caption="The menu in your palm: the store frame"><img src="press/vision/thumb/05-palm.webp?v=20261216" alt="The game&#x27;s menu standing over an open palm, the model behind it." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/13-camera-wheel.jpg" data-view data-download="press/vision/13-camera-wheel.jpg" data-caption="The camera is a box you carry: pinch it, aim it with your wrist, look at SHOOT"><img src="press/vision/thumb/13-camera-wheel.webp?v=20261216" alt="The game&#x27;s camera held over the model like a box, framing the Starlight Wheel by day, with SHOOT, FLIP, 2x and DONE keys under it." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/09-photo.jpg" data-view data-download="press/vision/09-photo.jpg" data-caption="The camera: the store frame"><img src="press/vision/thumb/09-photo.webp?v=20261216" alt="The carried camera framing a shot of the floor under the headline: snap it, save it." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/14-darkroom.jpg" data-view data-download="press/vision/14-darkroom.jpg" data-caption="The darkroom: pick a filter, add stickers and a frame, save the shot to Photos"><img src="press/vision/thumb/14-darkroom.webp?v=20261216" alt="The darkroom board standing over the model with a night filter on the photo and a row of filters under it." width="960" height="540" loading="lazy" /></a>
+        </div>
+        </div>
+
+        <div class="set">
+          <h3>In your room, or in a window</h3>
+          <p>Pinch a game on the model and draw your hand away: it lifts off and stands in your room at full size, with its buttons on a board beside it. Or keep the whole game on a TV set you can stand anywhere.</p>
+        <div class="shots wide lead" data-gallery>
+          <a href="press/vision/03-blackjack.jpg" data-view data-download="press/vision/03-blackjack.jpg" data-caption="A blackjack table pulled out of the model, life size in the room"><img src="press/vision/thumb/03-blackjack.webp?v=20261216" alt="A life-size blackjack table standing in a living room by a fireplace, the dealer behind it and the hand&#x27;s buttons over the felt." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/04-pinball.jpg" data-view data-download="press/vision/04-pinball.jpg" data-caption="Pinball, with the flipper buttons under your own hands"><img src="press/vision/thumb/04-pinball.webp?v=20261216" alt="The Fourth and Goal pinball machine from the player&#x27;s side at life size." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/08-window.jpg" data-view data-download="press/vision/08-window.jpg" data-caption="Window: the game on a TV set you stand anywhere"><img src="press/vision/thumb/08-window.webp?v=20261216" alt="The casino floor playing on a wooden TV set in a living room." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/15-blackjack-window.jpg" data-view data-download="press/vision/15-blackjack-window.jpg" data-caption="A table game in its window, the bet buttons on a board of their own"><img src="press/vision/thumb/15-blackjack-window.webp?v=20261216" alt="A blackjack table shown in a window in a living room, with its bet buttons on a board beneath it." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/16-book-room-window.jpg" data-view data-download="press/vision/16-book-room-window.jpg" data-caption="WINDOW, TABLETOP and WALK IN are always a pinch away"><img src="press/vision/thumb/16-book-room-window.webp?v=20261216" alt="The wooden TV set in a living room showing a card table on screen, with WINDOW, TABLETOP and WALK IN keys under it." width="960" height="540" loading="lazy" /></a>
+        </div>
+        </div>
+
+        <div class="set">
+          <h3>Walk in</h3>
+          <p>The room is gone. You stand on the carpet at life size with the city's towers and the weather overhead, walk the floor in first person, and sit down at a table to be dealt in.</p>
+        <div class="shots wide" data-gallery>
+          <a href="press/vision/02-walk-in.jpg" data-view data-download="press/vision/02-walk-in.jpg" data-caption="Walk in: the store frame"><img src="press/vision/thumb/02-walk-in.webp?v=20261216" alt="Standing at a blackjack table at life size at night, giant playing cards overhead and players around." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/19-floor-day.jpg" data-view data-download="press/vision/19-floor-day.jpg" data-caption="The Grand Floor at eye level: the pits, the Orpheum and Lady Luck on her turntable"><img src="press/vision/thumb/19-floor-day.webp?v=20261216" alt="The Grand Floor at eye level by day: the dice and hold&#x27;em pits, the Orpheum&#x27;s sign and a red car on a turntable under DRIVE ME." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/17-diner.jpg" data-view data-download="press/vision/17-diner.jpg" data-caption="At the diner&#x27;s counter by day, the regulars on their stools"><img src="press/vision/thumb/17-diner.webp?v=20261216" alt="At the diner&#x27;s counter at life size by day, guests on the stools, the boardwalk rail and the city behind." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/18-tree.jpg" data-view data-download="press/vision/18-tree.jpg" data-caption="The holiday tree at life size, its slot machines wrapped as presents"><img src="press/vision/thumb/18-tree.webp?v=20261216" alt="Looking up at a pixel Christmas tree several storeys tall, slot machines wrapped as presents at its foot." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/06-online.jpg" data-view data-download="press/vision/06-online.jpg" data-caption="Online, walked in: the store frame"><img src="press/vision/thumb/06-online.webp?v=20261216" alt="The boardwalk at night at life size, neon signs and other players ahead." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/07-car.jpg" data-view data-download="press/vision/07-car.jpg" data-caption="Lady Luck: the store frame"><img src="press/vision/thumb/07-car.webp?v=20261216" alt="Lady Luck, a red car on a turntable under a DRIVE ME sign, on the floor at night." width="960" height="540" loading="lazy" /></a>
+        </div>
+        </div>
+
+        <div class="set">
+          <h3>Lady Luck, over the city</h3>
+          <p>Get in the car on the Grand Floor and take off. Close your hands on the wheel and turn it to steer. VIP members drive, and anybody can ride along.</p>
+        <div class="shots wide lead" data-gallery>
+          <a href="press/vision/22-high-roller.jpg" data-view data-download="press/vision/22-high-roller.jpg" data-caption="Alongside the High Roller, the airship moored over the tower"><img src="press/vision/thumb/22-high-roller.webp?v=20261216" alt="The High Roller, a red and gold airship, moored over the tower, seen from the flying car." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/20-take-off.jpg" data-view data-download="press/vision/20-take-off.jpg" data-caption="In Lady Luck&#x27;s seat: the radio on the dash and TAKE OFF under your hand"><img src="press/vision/thumb/20-take-off.webp?v=20261216" alt="Sitting in Lady Luck at life size: the radio and a TAKE OFF key on the dash, the Cosmic Cash slot bank ahead." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/21-over-the-floor.jpg" data-view data-download="press/vision/21-over-the-floor.jpg" data-caption="Up over the Orpheum. Close your hands on the wheel and turn it to steer"><img src="press/vision/thumb/21-over-the-floor.webp?v=20261216" alt="Flying low over the Grand Floor: the Orpheum&#x27;s stage and the slot banks below, the car&#x27;s dash in front." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/23-airship-dash.jpg" data-view data-download="press/vision/23-airship-dash.jpg" data-caption="Close enough to land: the dash offers BOARD THE HIGH ROLLER"><img src="press/vision/thumb/23-airship-dash.webp?v=20261216" alt="The airship&#x27;s nose close by, and the car&#x27;s dash offering BOARD THE HIGH ROLLER." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/24-tower-from-air.jpg" data-view data-download="press/vision/24-tower-from-air.jpg" data-caption="The whole floor from the air, on top of its tower"><img src="press/vision/thumb/24-tower-from-air.webp?v=20261216" alt="The whole Grand Floor far below on top of its tower, city towers fading into grey weather." width="960" height="540" loading="lazy" /></a>
+        </div>
+        </div>
+
+        <div class="set">
+          <h3>Under the glass</h3>
+          <ul class="glass">
+            <li><strong>Our own renderer, in stereo.</strong> Both eyes are drawn by the Metal renderer we wrote for the game, through Compositor Services. There is no third-party game engine in the app.</li>
+            <li><strong>Three kinds of presence.</strong> A window when you want your room to yourself, mixed immersion for the model and the games stood in your room, and full immersion when you walk in. Change between them at any time; your chips and your friends come with you.</li>
+            <li><strong>Hand tracking.</strong> Your tracked hands press the pinball machine's flipper buttons and turn the car's wheel, and an open palm raises the menu. Everything else is look and pinch.</li>
+            <li><strong>Sharp at life size.</strong> Foveated rendering and 4× multisampled edges in the room, so pixel art stays crisp from a model on the table to a slot machine a step away.</li>
+            <li><strong>The same live rooms.</strong> Friends on iPhone, iPad and Android stand beside you at life size, or walk the model on your table.</li>
+            <li><strong>Requires</strong> visionOS 26 or later.</li>
+          </ul>
+          <p class="shot-note" style="margin: 26px 0 0; text-align: left;"><a href="/vision-pro">The Vision Pro page has each way to play in detail →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="cross-play">
+      <div class="wrap">
+        <span class="eyebrow center">Cross-play</span>
+        <h2 class="section-title">One floor, every device</h2>
+        <p class="section-sub">iPhone, iPad, Android and Apple Vision Pro join the same live rooms. Nobody waits in a separate lobby, and nobody needs a headset.</p>
+        <div class="kit-cross" data-gallery>
+          <figure class="kit-fig kit-phone">
+            <a href="press/crossplay/iphone.jpg" data-view data-download="press/crossplay/iphone.jpg" data-caption="Nora&#x27;s iPhone: OMAR (on an iPad) and KAI (in a Vision Pro) on her floor"><img src="press/crossplay/thumb/iphone.webp?v=20261216" alt="An iPhone screenshot of the Grand Floor at night: name tags OMAR and KAI over two players by the Christmas tree and the prize wheel, and YOU over the player&#x27;s own." width="480" height="1044" loading="lazy" /></a>
+            <figcaption><strong>Nora&#x27;s iPhone</strong>OMAR by the tree and KAI by the prize wheel, each tagged on her floor.</figcaption>
+          </figure>
+          <figure class="kit-fig kit-pad">
+            <a href="press/crossplay/ipad.jpg" data-view data-download="press/crossplay/ipad.jpg" data-caption="Omar&#x27;s iPad, the same second: NORA (on an iPhone) and KAI (in a Vision Pro)"><img src="press/crossplay/thumb/ipad.webp?v=20261216" alt="An iPad screenshot of the same spot on the Grand Floor: name tags NORA and KAI over two players, and YOU over the player&#x27;s own." width="780" height="1040" loading="lazy" /></a>
+            <figcaption><strong>Omar&#x27;s iPad</strong>The same second: NORA beside him, KAI at the wheel.</figcaption>
+          </figure>
+          <figure class="kit-fig kit-headset">
+            <a href="press/crossplay/vision-walk.jpg" data-view data-download="press/crossplay/vision-walk.jpg" data-caption="Kai&#x27;s view, walked in on Apple Vision Pro: Nora and Omar at life size in front of the tree"><img src="press/crossplay/thumb/vision-walk.webp?v=20261216" alt="First person at life size on the Grand Floor at night: two players stand facing the viewer in front of the Christmas tree, small name plates NORA and OMAR above them." width="1440" height="810" loading="lazy" /></a>
+            <figcaption><strong>Kai, walked in on Apple Vision Pro</strong>Nora and Omar stand in front of him at life size, their names over their heads.</figcaption>
+          </figure>
+          <figure class="kit-fig kit-table">
+            <a href="press/crossplay/vision-table.jpg" data-view data-download="press/crossplay/vision-table.jpg" data-caption="Kai&#x27;s tabletop: NORA, OMAR and YOU as figures on the model"><img src="press/crossplay/thumb/vision-table.webp?v=20261216" alt="The casino floor as a model in a living room, with name tags NORA, OMAR and YOU over three small figures near the Christmas tree." width="1440" height="810" loading="lazy" /></a>
+            <figcaption><strong>And on Kai&#x27;s table</strong>Minutes later, the same three as figures on the model: NORA, OMAR and YOU.</figcaption>
+          </figure>
+        </div>
+        <p class="shot-note">One room, one moment, three devices: every name tag is a player on another device. These four were captured in Xcode's simulators, joined to one relay (the living room in the last is the simulator's). Everything in the Vision Pro section above is from the headset itself.</p>
+        <div class="grid" style="margin-top: 34px;">
+          <div class="card">
+            <h3>Ten players, any mix</h3>
+            <p>Up to ten in a room, on whatever they own. Walk onto the open floor, or open a private room for your own group.</p>
+          </div>
+          <div class="card">
+            <h3>A code or a link</h3>
+            <p>Send a private room's code or its link and your friends land on your floor. There is no account to make, no email and no password.</p>
+          </div>
+          <div class="card">
+            <h3>The same table</h3>
+            <p>Blackjack, baccarat, poker, roulette and craps seat several players at once, whatever each is holding or wearing. Poker tournaments, pool and rock-paper-scissors challenges and gifts of chips cross devices too.</p>
+          </div>
+          <div class="card">
+            <h3>Seen at every size</h3>
+            <p>To the player in a Vision Pro, friends on phones are people on the carpet beside them, or figures on the model on the table. On the phones, the headset's wearer is one more name walking the floor.</p>
+          </div>
+        </div>
+        <p class="shot-note" style="margin-top: 26px;"><a href="/play-with-friends">How a night with friends works →</a></p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="iphone">
+      <div class="wrap">
+        <h2 class="section-title">iPhone</h2>
+        <p class="section-sub">The App Store set. Tap a picture to see it big; the viewer has a link to the full 1320 × 2868 file. The game is also laid out for iPhone Duo, open and closed.</p>
+        <div class="shots tall" data-gallery>
+          <a href="press/iphone/01-explore.jpg" data-view data-download="press/iphone/01-explore.jpg"><img src="press/iphone/thumb/01-explore.webp?v=20261216" alt="Explore a whole casino" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/02-online.jpg" data-view data-download="press/iphone/02-online.jpg"><img src="press/iphone/thumb/02-online.webp?v=20261216" alt="Play online with friends" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/03-slots.jpg" data-view data-download="press/iphone/03-slots.jpg"><img src="press/iphone/thumb/03-slots.webp?v=20261216" alt="Slots" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/04-blackjack.jpg" data-view data-download="press/iphone/04-blackjack.jpg"><img src="press/iphone/thumb/04-blackjack.webp?v=20261216" alt="Blackjack" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/05-roulette.jpg" data-view data-download="press/iphone/05-roulette.jpg"><img src="press/iphone/thumb/05-roulette.webp?v=20261216" alt="Roulette" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/06-games.jpg" data-view data-download="press/iphone/06-games.jpg"><img src="press/iphone/thumb/06-games.webp?v=20261216" alt="35 games" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/07-first-person.jpg" data-view data-download="press/iphone/07-first-person.jpg"><img src="press/iphone/thumb/07-first-person.webp?v=20261216" alt="First person at the Starlight Wheel" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/08-car.jpg" data-view data-download="press/iphone/08-car.jpg"><img src="press/iphone/thumb/08-car.webp?v=20261216" alt="The flying car" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/09-vip.jpg" data-view data-download="press/iphone/09-vip.jpg"><img src="press/iphone/thumb/09-vip.webp?v=20261216" alt="VIP floors" width="440" height="956" loading="lazy" /></a>
+          <a href="press/iphone/10-photo.jpg" data-view data-download="press/iphone/10-photo.jpg"><img src="press/iphone/thumb/10-photo.webp?v=20261216" alt="The in-game camera" width="440" height="956" loading="lazy" /></a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="ipad">
+      <div class="wrap">
+        <h2 class="section-title">iPad</h2>
+        <p class="section-sub">The App Store set for iPad. The full files are 2064 × 2752.</p>
+        <div class="shots tall" data-gallery>
+          <a href="press/ipad/01-explore.jpg" data-view data-download="press/ipad/01-explore.jpg"><img src="press/ipad/thumb/01-explore.webp?v=20261216" alt="Explore a whole casino on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/02-online.jpg" data-view data-download="press/ipad/02-online.jpg"><img src="press/ipad/thumb/02-online.webp?v=20261216" alt="Play online with friends on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/03-slots.jpg" data-view data-download="press/ipad/03-slots.jpg"><img src="press/ipad/thumb/03-slots.webp?v=20261216" alt="Slots on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/04-blackjack.jpg" data-view data-download="press/ipad/04-blackjack.jpg"><img src="press/ipad/thumb/04-blackjack.webp?v=20261216" alt="Blackjack on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/05-roulette.jpg" data-view data-download="press/ipad/05-roulette.jpg"><img src="press/ipad/thumb/05-roulette.webp?v=20261216" alt="Roulette on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/06-games.jpg" data-view data-download="press/ipad/06-games.jpg"><img src="press/ipad/thumb/06-games.webp?v=20261216" alt="35 games on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/07-first-person.jpg" data-view data-download="press/ipad/07-first-person.jpg"><img src="press/ipad/thumb/07-first-person.webp?v=20261216" alt="First person at the Starlight Wheel on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/08-car.jpg" data-view data-download="press/ipad/08-car.jpg"><img src="press/ipad/thumb/08-car.webp?v=20261216" alt="The flying car on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/09-vip.jpg" data-view data-download="press/ipad/09-vip.jpg"><img src="press/ipad/thumb/09-vip.webp?v=20261216" alt="VIP floors on iPad" width="516" height="688" loading="lazy" /></a>
+          <a href="press/ipad/10-photo.jpg" data-view data-download="press/ipad/10-photo.jpg"><img src="press/ipad/thumb/10-photo.webp?v=20261216" alt="The in-game camera on iPad" width="516" height="688" loading="lazy" /></a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="facts">
       <div class="wrap">
         <h2 class="section-title">Fact sheet</h2>
         <dl class="facts">
           <dt>Developer</dt><dd>Chetian Holdings LLC, an independent studio</dd>
-          <dt>Version</dt><dd>2.0, December 2026. First released September 2026</dd>
-          <dt>Platforms</dt><dd>iPhone, iPad, Apple Vision Pro, Android, and Mac (Designed for iPad)</dd>
+          <dt>Version</dt><dd>2.0, released December 2026. First released September 2026</dd>
+          <dt>Platforms</dt><dd>iPhone (iPhone Duo included), iPad, Apple Vision Pro, Android, and Mac (Designed for iPad)</dd>
           <dt>Players</dt><dd>Solo, or up to 10 in a live room, with cross-play across every platform</dd>
-          <dt>Games</dt><dd>35: blackjack, roulette, craps, baccarat, Texas Hold'em and more, eight slot machines, pinball, pool, coin pushers and poker tournaments</dd>
-          <dt>Price</dt><dd>Free to play. Optional VIP membership and character packs. Chips are never for sale</dd>
+          <dt>Games</dt><dd>35: blackjack, roulette, craps, baccarat, Texas Hold'em and more table games, eight slot machines, video poker, pinball, pool, coin pushers and poker tournaments any player can start</dd>
+          <dt>New in 2.0</dt><dd>The whole game rebuilt as a 3D pixel world you walk; first person; pai gow poker, three card poker, let it ride, pool and pinball; poker tournaments; the Starlight Wheel; weather over the city; and the Vision Pro app rebuilt around the tabletop model and walking in</dd>
+          <dt>On Vision Pro</dt><dd>Window, tabletop, a game in your room, or walked in at life size. Hand tracking. visionOS 26 or later</dd>
+          <dt>Price</dt><dd>Free to play. Optional VIP membership and character packs. Chips are never for sale, and there are no ads</dd>
           <dt>Rating</dt><dd>18+. Play money only, no real-money gambling</dd>
-          <dt>Engine</dt><dd>Our own Metal renderer. On Vision Pro the same world plays in a window, as a model on your table, or life size around you</dd>
-          <dt>Links</dt><dd><a href="https://apps.apple.com/app/id6794734494" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=chetian.casinofloorlive" rel="noopener">Google Play</a> · <a href="/support">Contact</a></dd>
+          <dt>Engine</dt><dd>Our own Metal renderer and game simulation, on every Apple platform</dd>
+          <dt>Links</dt><dd><a href="https://apps.apple.com/app/id6794734494" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=chetian.casinofloorlive" rel="noopener">Google Play</a> · <a href="/vision-pro">Vision Pro</a> · <a href="/play-with-friends">Multiplayer</a> · <a href="/games">The games</a></dd>
+          <dt>Contact</dt><dd><a href="/support">casinofloor.live/support</a></dd>
         </dl>
       </div>
     </section>
 
     <hr class="divider" />
 
-    <section>
+    <section id="files">
       <div class="wrap">
-        <h2 class="section-title">Apple Vision Pro</h2>
-        <p class="section-sub">Captured on Apple Vision Pro. Tap a picture to see it big; the viewer has a link to the full 3840 × 2160 file.</p>
-        <div class="shots wide" data-gallery>
-          <a href="press/vision/01-tabletop.jpg" data-view data-download="press/vision/01-tabletop.jpg"><img src="press/vision/01-tabletop.jpg" alt="The casino tower as a model on a table in a living room" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/02-walk-in.jpg" data-view data-download="press/vision/02-walk-in.jpg"><img src="press/vision/02-walk-in.jpg" alt="Walking the floor life size in full immersion" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/03-blackjack.jpg" data-view data-download="press/vision/03-blackjack.jpg"><img src="press/vision/03-blackjack.jpg" alt="A blackjack table in the room" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/04-pinball.jpg" data-view data-download="press/vision/04-pinball.jpg"><img src="press/vision/04-pinball.jpg" alt="Pinball played with tracked hands" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/05-palm.jpg" data-view data-download="press/vision/05-palm.jpg"><img src="press/vision/05-palm.jpg" alt="The menu opened on an open palm" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/06-online.jpg" data-view data-download="press/vision/06-online.jpg"><img src="press/vision/06-online.jpg" alt="Playing online with friends" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/07-car.jpg" data-view data-download="press/vision/07-car.jpg"><img src="press/vision/07-car.jpg" alt="Lady Luck, the flying car" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/08-window.jpg" data-view data-download="press/vision/08-window.jpg"><img src="press/vision/08-window.jpg" alt="The game in a window in the room" width="3840" height="2160" loading="lazy" /></a>
-          <a href="press/vision/09-photo.jpg" data-view data-download="press/vision/09-photo.jpg"><img src="press/vision/09-photo.jpg" alt="The in-game camera" width="3840" height="2160" loading="lazy" /></a>
-        </div>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <section>
-      <div class="wrap">
-        <h2 class="section-title">iPhone</h2>
-        <p class="section-sub">The App Store set. Tap a picture to see it big; the viewer has a link to the full 1320 × 2868 file.</p>
-        <div class="shots tall" data-gallery>
-          <a href="press/iphone/01-explore.jpg" data-view data-download="press/iphone/01-explore.jpg"><img src="press/iphone/01-explore.jpg" alt="Explore a whole casino" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/02-online.jpg" data-view data-download="press/iphone/02-online.jpg"><img src="press/iphone/02-online.jpg" alt="Play online with friends" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/03-slots.jpg" data-view data-download="press/iphone/03-slots.jpg"><img src="press/iphone/03-slots.jpg" alt="Slots" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/04-blackjack.jpg" data-view data-download="press/iphone/04-blackjack.jpg"><img src="press/iphone/04-blackjack.jpg" alt="Blackjack" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/05-roulette.jpg" data-view data-download="press/iphone/05-roulette.jpg"><img src="press/iphone/05-roulette.jpg" alt="Roulette" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/06-games.jpg" data-view data-download="press/iphone/06-games.jpg"><img src="press/iphone/06-games.jpg" alt="35 games" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/07-first-person.jpg" data-view data-download="press/iphone/07-first-person.jpg"><img src="press/iphone/07-first-person.jpg" alt="First person at the Starlight Wheel" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/08-car.jpg" data-view data-download="press/iphone/08-car.jpg"><img src="press/iphone/08-car.jpg" alt="The flying car" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/09-vip.jpg" data-view data-download="press/iphone/09-vip.jpg"><img src="press/iphone/09-vip.jpg" alt="VIP floors" width="1320" height="2868" loading="lazy" /></a>
-          <a href="press/iphone/10-photo.jpg" data-view data-download="press/iphone/10-photo.jpg"><img src="press/iphone/10-photo.jpg" alt="The in-game camera" width="1320" height="2868" loading="lazy" /></a>
-        </div>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <section>
-      <div class="wrap">
-        <h2 class="section-title">App icon</h2>
+        <h2 class="section-title">Files</h2>
+        <ul class="files">
+          <li><a href="press/key-art-3840x1646.jpg" download>Key art, 3840 × 1646</a> <span>· JPG</span></li>
+          <li><a href="press/key-art-3840x2560.jpg" download>Key art, 3840 × 2560</a> <span>· JPG</span></li>
+          <li><a href="press/vision/headset-reel.mp4" download>The Vision Pro film, 90 seconds</a> <span>· MP4, 1280 × 720, 22 MB, no sound</span></li>
+          <li><a href="press/app-icon-1024.png" download>App icon, 1024 × 1024</a> <span>· PNG</span></li>
+          <li><span>Every screenshot: open it and use the viewer's "Download full size" link.</span></li>
+        </ul>
         <div class="press-icon">
           <img src="press/app-icon-1024.png" alt="The Casino Floor Live! app icon: a gold crown on a rooftop at night" width="1024" height="1024" loading="lazy" />
-          <a href="press/app-icon-1024.png">Download, 1024 × 1024 PNG</a>
         </div>
       </div>
     </section>
@@ -174,7 +401,7 @@
         </div>
       </div>
       <p class="footer-note">© 2026 <a href="https://chetianholdings.com/" rel="noopener">Chetian Holdings LLC</a>. Casino Floor Live! is an entertainment game featuring simulated casino play with virtual currency. It does not offer real-money gambling or an opportunity to win real money or prizes. Intended for adults (18+).</p>
-      <p class="footer-note">Apple, the Apple logo, iPhone, iPad and Apple Vision Pro are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+      <p class="footer-note">Apple, the Apple logo, iPhone, iPad and Apple Vision Pro are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android and Google Play are trademarks of Google LLC.</p>
     </div>
   </footer>
   <script src="lightbox.js?v=20261213" defer></script>

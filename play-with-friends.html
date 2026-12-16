@@ -40,6 +40,13 @@
     .fgallery a { display: block; }
     .fgallery img { display: block; width: 100%; height: auto; border-radius: 12px; }
     .showcase .phone a { display: block; }
+    .kit-cross { display: grid; gap: 14px; align-items: start; grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.75fr) minmax(0, 1.778fr); margin: 0 auto 30px; }
+    .kit-fig { margin: 0; }
+    .kit-fig a { display: block; background: var(--px-ink); }
+    .kit-fig img { display: block; width: 100%; height: auto; }
+    .kit-fig figcaption { color: var(--cream-dim); margin-top: 8px; font-size: 15px; }
+    .kit-fig figcaption strong { display: block; color: var(--gold); font-family: var(--px-label); font-size: 22px; font-weight: 400; }
+    @media (max-width: 820px) { .kit-cross { grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.75fr); } .kit-headset { grid-column: 1 / -1; } }
   </style>
   <!-- The phone's store comes first: Android gets Google Play, an iPhone or an
        iPad the App Store, before the first paint. The "Get it free" links
@@ -199,6 +206,20 @@
       <div class="wrap">
         <h2 class="section-title">Mixed devices, one floor</h2>
         <p class="section-sub">iPhone, iPad, Android and Apple Vision Pro all join the same live rooms. Nobody is stuck in a separate lobby, and nobody has to own a headset.</p>
+        <div class="kit-cross" data-gallery>
+          <figure class="kit-fig">
+            <a href="press/crossplay/iphone.jpg" data-view data-caption="Nora's iPhone: OMAR (on an iPad) and KAI (in a Vision Pro) on her floor"><img src="press/crossplay/thumb/iphone.webp?v=20261216" alt="An iPhone screenshot of the Grand Floor at night: name tags OMAR and KAI over two players by the Christmas tree and the prize wheel." width="480" height="1044" loading="lazy" /></a>
+            <figcaption><strong>On an iPhone</strong>Nora sees OMAR and KAI.</figcaption>
+          </figure>
+          <figure class="kit-fig">
+            <a href="press/crossplay/ipad.jpg" data-view data-caption="Omar's iPad, the same second: NORA (on an iPhone) and KAI (in a Vision Pro)"><img src="press/crossplay/thumb/ipad.webp?v=20261216" alt="An iPad screenshot of the same spot on the Grand Floor: name tags NORA and KAI over two players." width="780" height="1040" loading="lazy" /></a>
+            <figcaption><strong>On an iPad</strong>Omar sees NORA and KAI.</figcaption>
+          </figure>
+          <figure class="kit-fig kit-headset">
+            <a href="press/crossplay/vision-walk.jpg" data-view data-caption="Kai's view, walked in on Apple Vision Pro: Nora and Omar at life size in front of the tree"><img src="press/crossplay/thumb/vision-walk.webp?v=20261216" alt="First person at life size on the Grand Floor at night: two players stand facing the viewer in front of the Christmas tree, name plates NORA and OMAR above them." width="1440" height="810" loading="lazy" /></a>
+            <figcaption><strong>In a Vision Pro</strong>Kai has walked in, and Nora and Omar are standing in front of him at life size. One room, the same second on all three (captured in Xcode's simulators).</figcaption>
+          </figure>
+        </div>
         <div class="prose">
           <p>The player wearing a Vision Pro can stand the tower on their coffee table as a lit model, pull a game out of it into the room, or walk in at life size. The players on phones see the same floor on their screens. Everyone walks the same carpet and sits at the same tables.</p>
           <p><a href="/vision-pro">How it works on Apple Vision Pro →</a></p>

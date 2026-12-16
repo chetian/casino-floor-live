@@ -127,6 +127,13 @@
     .hand h3 { margin: 0 0 6px; }
     .hand p { margin: 0; color: var(--cream-dim); font-size: 16px; }
     @media (prefers-reduced-motion: reduce) { .ways-shot, .ways-shot.is-on { transition: none; } }
+    .reel { margin: 0 auto; max-width: 1080px; }
+    .reel video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 3px solid var(--px-dusk); }
+    .reel figcaption { margin-top: 10px; text-align: center; color: var(--px-haze); font-size: 16px; }
+    .more-shots { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 760px) { .more-shots { grid-template-columns: repeat(4, 1fr); } }
+    .more-shots a { display: block; background: var(--px-night); }
+    .more-shots img { display: block; width: 100%; height: auto; }
   </style>
   <!-- The phone's store comes first: Android gets Google Play, an iPhone or an
        iPad the App Store, before the first paint. The "Get it free" links
@@ -235,6 +242,19 @@
           <span class="badge">Rated <strong>18+</strong></span>
         </div>
         <p style="margin-top:14px; color: var(--px-haze); font-size: 15px;">Every picture on this page was captured on Apple Vision Pro.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap" style="padding-top: 64px;">
+        <h2 class="section-title">Ninety seconds in the headset</h2>
+        <p class="section-sub">One unbroken take, recorded on Apple Vision Pro: the window, the model on the table, the camera, a walk across the floor at life size, then Lady Luck up past the High Roller.</p>
+        <figure class="reel">
+          <video controls muted playsinline preload="none" poster="press/vision/headset-reel-poster.jpg?v=20261216" width="1280" height="720">
+            <source src="press/vision/headset-reel.mp4?v=20261216" type="video/mp4" />
+          </video>
+          <figcaption>Recorded on the headset, with no sound.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -353,6 +373,27 @@
             <a href="vision/ways/tabletop-camera.webp?v=20261213" data-view data-caption="The camera, carried in your hand"><img src="vision/ways/tabletop-camera-s.webp?v=20261213" alt="The game's camera held over the model." width="640" height="360" loading="lazy" /></a>
             <figcaption><h3>A camera you carry</h3><p>Pick the camera up, aim it anywhere on the floor and save the shot to Photos.</p></figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap" style="padding-top: 84px;">
+        <h2 class="section-title">More from the headset</h2>
+        <p class="section-sub">The model up close, the floor at life size, and Lady Luck over the city. Tap a picture to see it big.</p>
+        <div class="more-shots" data-gallery>
+          <a href="press/vision/10-model-wide.jpg" data-view data-caption="The Grand Floor as a model in the room"><img src="press/vision/thumb/10-model-wide.webp?v=20261216" alt="The Grand Floor as a model standing in a room, from the Christmas tree to the Starlight Wheel." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/11-tower.jpg" data-view data-caption="The floor stands on its tower"><img src="press/vision/thumb/11-tower.webp?v=20261216" alt="The whole floor standing on top of its tower in a dark room, a board over it reading OPEN YOUR PALM." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/12-model-close.jpg" data-view data-caption="Lean in: every sign lit, every guest walking"><img src="press/vision/thumb/12-model-close.webp?v=20261216" alt="Leaning in over the model: the Gift Shop, the Christmas tree and the diner, with a YOU marker in the crowd." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/14-darkroom.jpg" data-view data-caption="The darkroom: filters, stickers and frames"><img src="press/vision/thumb/14-darkroom.webp?v=20261216" alt="The darkroom board over the model, a night filter on the photo and a row of filters under it." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/19-floor-day.jpg" data-view data-caption="Walked in: the Grand Floor at eye level"><img src="press/vision/thumb/19-floor-day.webp?v=20261216" alt="The Grand Floor at eye level by day: the dice and hold&#x27;em pits, the Orpheum&#x27;s sign and a red car under DRIVE ME." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/17-diner.jpg" data-view data-caption="At the diner&#x27;s counter by day"><img src="press/vision/thumb/17-diner.webp?v=20261216" alt="At the diner&#x27;s counter at life size, guests on the stools and the city behind." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/18-tree.jpg" data-view data-caption="The holiday tree at life size"><img src="press/vision/thumb/18-tree.webp?v=20261216" alt="Looking up at a pixel Christmas tree several storeys tall, slot machines wrapped as presents at its foot." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/20-take-off.jpg" data-view data-caption="In Lady Luck&#x27;s seat"><img src="press/vision/thumb/20-take-off.webp?v=20261216" alt="Sitting in Lady Luck at life size, the radio and a TAKE OFF key on the dash." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/21-over-the-floor.jpg" data-view data-caption="Up over the Orpheum, hands on the wheel"><img src="press/vision/thumb/21-over-the-floor.webp?v=20261216" alt="Flying low over the Grand Floor, the Orpheum&#x27;s stage below and the car&#x27;s dash in front." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/22-high-roller.jpg" data-view data-caption="Alongside the High Roller"><img src="press/vision/thumb/22-high-roller.webp?v=20261216" alt="The High Roller, a red and gold airship, moored over the tower, seen from the flying car." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/23-airship-dash.jpg" data-view data-caption="Close enough to land on the airship"><img src="press/vision/thumb/23-airship-dash.webp?v=20261216" alt="The airship&#x27;s nose close by, and the car&#x27;s dash offering BOARD THE HIGH ROLLER." width="960" height="540" loading="lazy" /></a>
+          <a href="press/vision/24-tower-from-air.jpg" data-view data-caption="The whole floor from the air"><img src="press/vision/thumb/24-tower-from-air.webp?v=20261216" alt="The whole Grand Floor far below on top of its tower, city towers fading into grey weather." width="960" height="540" loading="lazy" /></a>
         </div>
       </div>
     </section>
